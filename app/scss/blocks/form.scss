@@ -114,6 +114,354 @@
 }
 
 
+/* Фильтры и сортировака проектов */
+.form-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 25px;
+
+  &__filters {
+    margin-top: 15px;
+  }
+
+  &__list {
+    display: flex;
+
+    &--sort {
+      margin-top: 15px;
+    }
+  }
+
+  &__edge {
+    display: none;
+    position: absolute;
+    left: 50%;
+    top: 0.5rem;
+    height: 0.25rem;
+    width: 4rem;
+    background-color: $grey;
+    border-radius: 10px;
+    transform: translateX(-50%);
+  }
+
+  &__item {
+    &:not(:last-child) {
+      margin-right: 16px;
+    }
+  }
+
+  &__btn-show {
+    display: none;
+    font-weight: 700;
+    color: $default;
+    background-color: $white;
+    text-transform: none;
+  }
+
+  @include tablets {
+    &__filters {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 10;
+      width: 100%;
+      height: 100%;
+      margin-top: 0;
+
+      &.show {
+        display: block;
+      }
+    }
+
+    &__list {
+      &--hide {
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        z-index: 10;
+        flex-wrap: wrap;
+        justify-content: center;
+        width: 100%;
+        padding: 30px;
+        padding-bottom: 10px;
+        background-color: $white;
+        border-radius: 24px 25px 0 0;
+        transform: translateY(100%);
+        transition: transform $fastdown;
+
+        &.show {
+          transform: translateY(0);
+        }
+      }
+
+      &--sort {
+        width: 100%;
+        justify-content: space-between;
+      }
+    }
+
+    &__overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      background-color: rgba($black, 0.3);
+    }
+
+    &__edge {
+      display: block;
+    }
+
+    &__btn-show {
+      display: block;
+      margin: 20px auto 0;
+    }
+  }
+
+  @include phones {
+    &__list {
+      &--sort {
+        font-size: 15px;
+      }
+    }
+  }
+}
+
+
+/* Чекбоксы и радиокнопки */
+.checkbox {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding-left: 1.75rem;
+  cursor: pointer;
+
+  &__default {
+    display: none;
+
+    &:checked + .checkbox__new {
+      background-color: $accent;
+      border: 2px solid $accent;
+      svg {
+        display: block;
+      }
+    }
+  }
+
+  &__new {
+    position: absolute;
+    top: 2px;
+    left: 0;
+    width: 20px;
+    height: 20px;
+    background-color: $white;
+    border-radius: 20px;
+    border: 2px solid $black;
+
+    svg {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      display: none;
+      width: 0.75rem;
+      height: 0.75rem;
+      fill: $black;
+      transform: translate(-50%, -50%);
+    }
+  }
+
+  &__label {
+    color: $black;
+    background-color: transparent;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  @include phones {
+    &__label {
+      font-size: 14px;
+    }
+  }
+}
+
+.radio {
+  position: relative;
+  display: flex;
+  align-items: center;
+  font-family: $font-accent;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+
+  &__default {
+    display: none;
+
+    &:checked + .radio__new {
+      display: flex;
+    }
+  }
+
+  &__new {
+    display: none;
+    align-items: center;
+
+    svg {
+      width: 24px;
+      height: 24px;
+      margin-right: 8px;
+      fill: $white;
+    }
+
+    &--reverse {
+      svg {
+        transform: scale(1, -1);
+      }
+    }
+  }
+
+  &__label {
+    position: relative;
+    z-index: 1;
+    color: $white;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  &:hover, &:focus {
+    opacity: 0.8;
+  }
+
+  &--btn {
+    padding: 5px 10px;
+    overflow: hidden;
+    border: 2px solid $white;
+    border-radius: 10px;
+
+    .radio__default {
+      & + .radio__new {
+        display: block;
+  
+        &::before {
+          content: '';
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          background-color: none;
+        }
+      }
+  
+      &:checked {
+        & + .radio__new {
+          display: block;
+    
+          &::before {
+            background-color: $white;
+          }
+
+          & + .radio__label {
+            color: $default;
+          }
+        }
+      }
+    }
+
+    &:hover, &:focus {
+      opacity: 1;
+
+      .radio__new {
+        display: block;
+  
+        &::before {
+          background-color: $white;
+        }
+  
+        & + .radio__label {
+          color: $default;
+        }
+      }
+    }
+  }
+
+  @include tablets {
+    &--btn {
+      margin-left: 5px;
+      margin-right: 5px;
+      margin-bottom: 10px;
+      background-color: $default;
+      border: 2px solid $default;
+
+      &:not(:last-child) {
+        margin-right: 5px;
+      }
+  
+      .radio__default {
+        & + .radio__new {
+          display: block;
+    
+          &::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: none;
+          }
+        }
+    
+        &:checked {
+          & + .radio__new {
+            display: block;
+      
+            &::before {
+              background-color: $white;
+            }
+  
+            & + .radio__label {
+              color: $default;
+            }
+          }
+        }
+      }
+  
+      &:hover, &:focus {
+        opacity: 1;
+  
+        .radio__new {
+          display: block;
+    
+          &::before {
+            background-color: $white;
+          }
+    
+          & + .radio__label {
+            color: $default;
+          }
+        }
+      }
+    }
+  }
+}
+
+
+
+
+
 /* For Contact Form 7 elements*/
 .wpcf7-form-control-wrap {
   display: block;

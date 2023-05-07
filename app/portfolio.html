@@ -100,6 +100,60 @@
       <section class="section--full portfolio">
         <div class="container">
           <h2 class="title-text title-text--reverse">Моё портфолио</h2>
+          <form class="form-filters" action="/">
+            <div class="form-filters__filters">
+              <div class="form-filters__overlay"></div>
+              <div class="form-filters__list form-filters__list--btns form-filters__list--hide">
+                <div class="form-filters__edge"></div>
+                <div class="radio radio--btn form-filters__item">
+                  <input class="radio__default" id="filters_1" type="radio" name="filter" checked>
+                  <span class="radio__new"></span>
+                  <label class="radio__label" for="filters_1">Все</label>
+                </div>
+                <div class="radio radio--btn form-filters__item">
+                  <input class="radio__default" id="filters_2" value="quiz" type="radio" name="filter">
+                  <span class="radio__new"></span>
+                  <label class="radio__label" for="filters_2">Квизы</label>
+                </div>
+                <div class="radio radio--btn form-filters__item">
+                  <input class="radio__default" id="filters_3" value="landing" type="radio" name="filter">
+                  <span class="radio__new"></span>
+                  <label class="radio__label" for="filters_3">Лендинги</label>
+                </div>
+                <div class="radio radio--btn form-filters__item">
+                  <input class="radio__default" id="filters_4" value="multi-page" type="radio" name="filter">
+                  <span class="radio__new"></span>
+                  <label class="radio__label" for="filters_4">Многостраничные</label>
+                </div>
+                <div class="radio radio--btn form-filters__item">
+                  <input class="radio__default" id="filters_5" value="best" type="radio" name="filter">
+                  <span class="radio__new"></span>
+                  <label class="radio__label" for="filters_5">Избранное</label>
+                </div>
+              </div>
+            </div>
+            <div class="form-filters__list form-filters__list--sort">
+              <div class="radio form-filters__item">
+                <input class="radio__default" id="sort_1" value="ASC" type="radio" name="sort" checked>
+                <span class="radio__new">
+                  <svg aria-hidden="true">
+                    <use xlink:href="./img/sprite.svg#sort"></use>
+                  </svg>
+                </span>
+                <label class="radio__label" for="sort_1">Сначала новые</label>
+              </div>
+              <div class="radio form-filters__item">
+                <input class="radio__default" id="sort_2" value="DESC" type="radio" name="sort">
+                <span class="radio__new radio__new--reverse">
+                  <svg aria-hidden="true">
+                    <use xlink:href="./img/sprite.svg#sort"></use>
+                  </svg>
+                </span>
+                <label class="radio__label" for="sort_2">Сначала старые</label>
+              </div>
+            </div>
+            <button class="btn form-filters__btn-show">Фильтры проектов (5)</button>
+          </form>
           <ul class="portfolio__wrap">
             <li class="portfolio__item">
               <a class="portfolio__link" href="project.html">

@@ -1,6 +1,47 @@
 section.section--full.portfolio
   .container
     h2.title-text.title-text--reverse Моё портфолио
+
+    form(action="/").form-filters
+      .form-filters__filters
+        .form-filters__overlay
+        .form-filters__list.form-filters__list--btns.form-filters__list--hide
+          .form-filters__edge
+          .radio.radio--btn.form-filters__item
+            input.radio__default(id="filters_1"  type="radio" name="filter" checked)
+            span.radio__new
+            label.radio__label(for="filters_1") Все
+          .radio.radio--btn.form-filters__item
+            input.radio__default(id="filters_2" value="quiz" type="radio" name="filter")
+            span.radio__new
+            label.radio__label(for="filters_2") Квизы
+          .radio.radio--btn.form-filters__item
+            input.radio__default(id="filters_3" value="landing" type="radio" name="filter")
+            span.radio__new
+            label.radio__label(for="filters_3") Лендинги
+          .radio.radio--btn.form-filters__item
+            input.radio__default(id="filters_4" value="multi-page" type="radio" name="filter")
+            span.radio__new
+            label.radio__label(for="filters_4") Многостраничные
+          .radio.radio--btn.form-filters__item
+            input.radio__default(id="filters_5" value="best" type="radio" name="filter")
+            span.radio__new
+            label.radio__label(for="filters_5") Избранное
+
+      .form-filters__list.form-filters__list--sort
+        .radio.form-filters__item
+          input.radio__default(id="sort_1" value="ASC" type="radio" name="sort" checked)
+          span.radio__new
+            +svg('sort')
+          label.radio__label(for="sort_1") Сначала новые
+        .radio.form-filters__item
+          input.radio__default(id="sort_2" value="DESC" type="radio" name="sort")
+          span.radio__new.radio__new--reverse
+            +svg('sort')
+          label.radio__label(for="sort_2") Сначала старые
+      
+      button.btn.form-filters__btn-show Фильтры проектов (5)
+
     ul.portfolio__wrap
       li.portfolio__item
         a(href="project.html").portfolio__link

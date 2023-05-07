@@ -1,6 +1,7 @@
 .portfolio {
   position: relative;
   z-index: 1;
+  overflow: hidden;
 
   &__wrap {
     display: flex;
