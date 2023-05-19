@@ -15,13 +15,27 @@
 
   &__block {
     &_left {
-      width: 46%;
+      width: 45%;
     }
     &_center {
       width: 34%;
     }
     &_right {
       width: 18%;
+    }
+    &_image {
+      flex: 0 1 auto;
+      width: 55%;
+
+      a.project__image {
+        &:hover, &:focus {
+          border: 3px solid darken($accent, 20%);;
+
+          img {
+            transform: scale(1.1);
+          }
+        }
+      }
     }
   }
 
@@ -101,9 +115,10 @@
   }
 
   &__image {
+    display: block;
     overflow: hidden;
-    border: 3px solid darken($accent, 25%);
-    transition: transform $fastdown;
+    border: 3px solid $accent;
+    transition: border $fastdown;
 
     &--mobile {
       height: 380px;
@@ -115,6 +130,7 @@
 
     img {
       width: 100%;
+      transition: transform $middledown;
     }
   }
 
@@ -150,9 +166,9 @@
   @include laptop {
     &__block {
       &_left {
-        width: 100%;
+        width: 50%;
       }
-      &_center, &_right {
+      &_center, &_right, &_image {
         width: 50%;
         padding-right: 10px;
       }
@@ -183,6 +199,12 @@
         font-size: 16px;
       }
 
+      li {
+        &::before {
+          top: 6px;
+        }
+      }
+
       a {
         font-size: 18px;
       }
@@ -195,7 +217,7 @@
     }
 
     &__block {
-      &_center, &_right {
+      &_left, &_center, &_right, &_image {
         width: 100%;
         margin-bottom: 20px;
         padding-right: 0;

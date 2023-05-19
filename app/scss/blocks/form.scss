@@ -132,6 +132,14 @@
     &--sort {
       margin-top: 15px;
     }
+
+    &--btns {
+      .form-filters__item {
+        &:not(:last-child) {
+          margin-right: 16px;
+        }
+      }
+    }
   }
 
   &__edge {
@@ -144,12 +152,6 @@
     background-color: $grey;
     border-radius: 10px;
     transform: translateX(-50%);
-  }
-
-  &__item {
-    &:not(:last-child) {
-      margin-right: 16px;
-    }
   }
 
   &__btn-show {
@@ -227,6 +229,14 @@
     &__list {
       &--sort {
         font-size: 15px;
+      }
+
+      &--btns {
+        .form-filters__item {
+          &:not(:last-child) {
+            margin-right: 5px;
+          }
+        }
       }
     }
   }
@@ -321,7 +331,6 @@
     svg {
       width: 24px;
       height: 24px;
-      margin-right: 8px;
       fill: $white;
     }
 
@@ -335,6 +344,7 @@
   &__label {
     position: relative;
     z-index: 1;
+    padding: 5px 10px;
     color: $white;
     white-space: nowrap;
     cursor: pointer;
@@ -345,7 +355,6 @@
   }
 
   &--btn {
-    padding: 5px 10px;
     overflow: hidden;
     border: 2px solid $white;
     border-radius: 10px;

@@ -14,29 +14,35 @@ section.section.project
             li Правки после посадки верстки на CMS WordPress
             li Наполнение сайта контентом
             li Добавление новых секций
-        h3.project__subtitle Тип сайта:
-        div.project__text
-          a(href="/") Многостраничный сайт
+        //- h3.project__subtitle Тип сайта:
+        //- div.project__text
+        //-   a(href="/") Многостраничный сайт
         h3.project__subtitle Ссылка на проект:
         div.project__text
-          a(href="https://pkp-service.ru/") https://pkp-service.ru/
+          a(href="https://pkp-service.ru/" title="Перейти на проект") https://pkp-service.ru/
       
-      .project__block.project__block_center
-        h2.project__title.project__title--screen Полная версия:
-        .project__design.project__design--desktop
-          .project__btn.project__btn--up
-            +svg('arrow-down')
-          .project__image.project__image--desktop
-            +image('portfolio/', '2_desktop', 'jpg', 'Макет десктопная версия', '')
-          .project__btn.project__btn--down
-            +svg('arrow-down')
+      .project__block.project__block_image
+        a(href="https://pkp-service.ru/").project__image
+          +image('portfolio/', '22_screen', 'jpg', 'Скрин сайта', 'Перейти на проект')
+        .project__image
+          +image('portfolio/', '22_desktop', 'jpg', 'Скрин сайта', '')
 
-      .project__block.project__block_right 
-        h2.project__title.project__title--screen Мобильная версия:
-        .project__design.project__design--mobile
-          .project__btn.project__btn--up
-            +svg('arrow-down')
-          .project__image.project__image--mobile
-            +image('portfolio/', '2_mobile', 'jpg', 'Макет мобильная версия', '')
-          .project__btn.project__btn--down
-            +svg('arrow-down')
+      //- .project__block.project__block_center
+      //-   h2.project__title.project__title--screen Полная версия:
+      //-   .project__design.project__design--desktop
+      //-     .project__btn.project__btn--up
+      //-       +svg('arrow-down')
+      //-     .project__image.project__image--desktop
+      //-       +image('portfolio/', '2_desktop', 'jpg', 'Макет десктопная версия', '')
+      //-     .project__btn.project__btn--down
+      //-       +svg('arrow-down')
+
+      //- .project__block.project__block_right 
+      //-   h2.project__title.project__title--screen Мобильная версия:
+      //-   .project__design.project__design--mobile
+      //-     .project__btn.project__btn--up
+      //-       +svg('arrow-down')
+      //-     .project__image.project__image--mobile
+      //-       +image('portfolio/', '2_mobile', 'jpg', 'Макет мобильная версия', '')
+      //-     .project__btn.project__btn--down
+      //-       +svg('arrow-down')

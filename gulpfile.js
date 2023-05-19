@@ -40,6 +40,11 @@ function browsersync() {
 function scripts() {
     return src([
             'app/libs/svgxuse-master/svgxuse.min.js',
+
+            // 'node_modules/lightgallery.js/dist/js/lightgallery.js',
+            // 'node_modules/lg-thumbnail.js/dist/lg-thumbnail.min.js',
+            // 'node_modules/lg-zoom/dist/lg-zoom.min.js',
+
             'node_modules/swiper/swiper-bundle.min.js',
             'node_modules/gsap/dist/gsap.min.js',
             'node_modules/gsap/dist/ScrollTrigger.min.js',
@@ -69,6 +74,7 @@ function mainscripts() {
 function styles() {
     return src([
             'node_modules/normalize.css/normalize.css',
+            // 'node_modules/lightgallery.js/dist/css/lightgallery.css',
             'node_modules/swiper/swiper-bundle.min.css',
         ])
 
@@ -129,7 +135,7 @@ function images() {
         .pipe(imagemin({ // Сжимаем и оптимизируем изображения
             progressive: true,
             interlaced: true,
-            optimizationLevel: 4,
+            optimizationLevel: 5,
         }))
         .pipe(dest('dist/img/')) // Выгружаем оптимизированные изображения в папку назначения
 }
@@ -146,7 +152,7 @@ function webp() {
         .pipe(imagemin({ // Сжимаем и оптимизируем изображения
             progressive: true,
             interlaced: true,
-            optimizationLevel: 4,
+            optimizationLevel: 5,
         }))
         .pipe(webpp())
         .pipe(dest('app/img/webp/'))

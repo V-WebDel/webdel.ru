@@ -159,7 +159,7 @@ if (getTop() > 0) {
 
 
 
-/* Анимация изображения макета на странице Проект */
+/* Блоки изображений макета на странице Проект */
 const projectDesigns = document.querySelectorAll('.project__design');
 
 if (projectDesigns.length > 0) {
@@ -230,6 +230,7 @@ if (projectDesigns.length > 0) {
   
   };
 }
+
 
 /* Показать фильтры на мобильных экранах */
 const formFilters = document.querySelector('.form-filters')
