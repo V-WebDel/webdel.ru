@@ -119,3 +119,11 @@ button,
   white-space: nowrap;
   width: 1px;
 }
+
+.hidden {
+  display: none!important;
+}
+
+[hidden] {
+  display: none!important;
+}

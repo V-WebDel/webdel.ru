@@ -26,17 +26,6 @@ closeMenu.addEventListener('click', function() {
 /* Нажатие кнопки Esc */
 document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape') {
-
-    // if(!modalOverlay.classList.contains('hidden')){
-    //   modalOverlay.classList.add('hidden');
-    //   modalWraps.forEach(function (wrap) {
-    //     wrap.classList.add('hidden');
-    //   });
-
-    //   startScroll(); // Включение скролла
-    // }
-
-
     const sidebarFilters = document.querySelector('.form-filters__filters');
     
     if(sidebarFilters && sidebarFilters.classList.contains('show')){
@@ -44,7 +33,6 @@ document.addEventListener('keydown', (event) => {
   
       startScroll(); // Включение скролла
     }
-
 
     if(blockMenu.classList.contains('show')){
       blockMenu.classList.remove('show');
@@ -84,7 +72,6 @@ window.addEventListener('scroll', () => {
 });
 
 
-
 /* Up button */
 const btnUp = document.querySelector('.btn-up');
 const offsetBtnUp = 1000;
@@ -107,7 +94,6 @@ if (btnUp) {
 let getTop = function getTop() {
   return window.pageYOffset || document.documentElement.scrollTop;
 };
-
 
 
 /* Условие для элементов при прокрутке */
@@ -277,11 +263,6 @@ if(formFilters) {
 /* GSAP animation */
 if (body.classList.contains('home')) {
 
-  let tl = gsap.timeline();
-  tl.from(".top__hello", {duration: 0.7, delay: 1, opacity: 0, y: 70, ease: "power1"});
-  tl.from(".top__profession", {duration: 0.6, opacity: 0, y: 70, ease: "power1"});
-  tl.from(".top__text", {duration: 0.6, opacity: 0, y: 70, ease: "power1"});
-
   gsap.registerPlugin(ScrollTrigger);
 
   gsap.from(".advantages__item", {
@@ -436,4 +417,187 @@ if(inputPhones.length > 0) {
       curLength: str.replace(/[^0-9]/gim, '').length,
     };
   }
+}
+
+
+/* Плавная прокрутка при переходе по якорной ссылке */
+const smoothScrollTo = (targetPosition, duration = 500) => {
+  const start = window.scrollY; // Начальная позиция прокрутки
+  const distance = targetPosition - start; // Дистанция до цели (может быть отрицательной, если прокрутка вверх)
+  let startTime = null;
+
+  // Функция для плавного эффекта (easing)
+  function ease(t, b, c, d) {
+    t /= d / 2;
+    if (t < 1) return c / 2 * t * t + b;
+    t--;
+    return -c / 2 * (t * (t - 2) - 1) + b;
+  }
+
+  // Функция анимации
+  function animation(currentTime) {
+    if (!startTime) startTime = currentTime;
+
+    const timeElapsed = currentTime - startTime;
+    const run = ease(timeElapsed, start, distance, duration);
+
+    window.scrollTo(0, run);
+
+    // Продолжаем анимацию до завершения
+    if (timeElapsed < duration) {
+      requestAnimationFrame(animation);
+    } else {
+      // Коррекция окончательной позиции, если анимация завершена не точно
+      window.scrollTo(0, targetPosition);
+    }
+  }
+
+  requestAnimationFrame(animation); // Запуск анимации
+};
+
+
+/* Содержимое статьи TOC */
+const tocMain = document.querySelector('.toc-main'); 
+
+// Флаг для блокировки множественного скролла
+let isScrolling = false;
+const tocItems = [];
+
+function updateActiveLink() {
+  if (isScrolling) return; // Прерывание, если идёт программная прокрутка
+
+  let index = tocItems.length;
+  const scrollPosition = window.scrollY + window.innerHeight * 0.3; // Позиция середины экрана
+
+  // Проверка, находится ли пользователь выше первого заголовка
+  if (scrollPosition < tocItems[0].header.offsetTop) {
+    index = 0; // Активен первый элемент, если мы выше первого заголовка
+  } else {
+    // Поиск активного заголовка, попавшего в середину экрана
+    tocItems.forEach((item, i) => {
+      if (item.header.offsetTop <= scrollPosition) {
+        index = i;
+      }
+    });
+  }
+
+  // Убираем 'active' класс у всех элементов оглавления
+  tocItems.forEach(item => {
+    item.tocItem.classList.remove('active');
+    
+    // Восстанавливаем ссылки внутри .toc__item
+    const tocLink = item.tocItem.querySelector('span');
+    if (tocLink) {
+      const originalLink = document.createElement('a');
+      originalLink.href = `#${item.header.id}`;
+      originalLink.textContent = item.header.textContent;
+      originalLink.classList.add('toc__link');
+      tocLink.replaceWith(originalLink);
+    }
+  });
+
+  // Обновляем активный элемент оглавления
+  tocItems.forEach(item => {
+    item.tocItem.classList.remove('active');
+  });
+
+  // Добавляем 'active' класс к текущему элементу
+  if (tocItems[index]) {
+    tocItems[index].tocItem.classList.add('active');
+  }
+}
+
+
+if (tocMain) {
+  const article = document.querySelector('.article');
+  const headers = article.querySelectorAll('.article h2, .article h3, .article h4, .article h5');
+  const output = document.createDocumentFragment();
+  const ul = document.createElement('ul');
+  const tocBlock = tocMain.querySelector('.toc__block');
+  ul.classList.add('toc__list');
+  output.appendChild(ul);
+
+  // Генерация оглавления
+  headers.forEach(function (item, index) {
+    // Пропуск заголовков с классом 'no-toc'
+    if (!item.classList.contains('no-toc')) {
+      const li = document.createElement('li');
+      const link = document.createElement('a');
+      li.classList.add('toc__item');
+
+      if (item.id === '') {
+        item.id = 'heading-id-' + index; // Присвоение ID заголовкам
+      }
+
+      link.href = '#' + item.id;
+      link.textContent = item.textContent;
+      link.classList.add('toc__link');
+      li.appendChild(link);
+      ul.appendChild(li);
+
+      tocItems.push({ header: item, tocItem: li });
+
+      // Обработка кликов по элементам оглавления
+      link.addEventListener('click', function (event) {
+        event.preventDefault();
+
+        if (isScrolling) return; // Блокируем повторный скролл
+
+        const targetId = this.getAttribute('href').substring(1);
+        const targetElement = document.getElementById(targetId);
+
+        if (targetElement) {
+          const offsetFromTop = targetElement.getBoundingClientRect().top + window.scrollY - 24; // Учитываем отступ
+
+          isScrolling = true;
+
+          // Используем кастомную функцию плавной прокрутки
+          smoothScrollTo(offsetFromTop, 1000); // 1000 - длительность анимации в миллисекундах
+
+          // Увеличиваем время ожидания для длинных страниц
+          setTimeout(() => { 
+            isScrolling = false;
+            updateActiveLink();
+          }, 500); // Дольше для более длинных страниц
+        }
+      });
+    }
+  });
+
+  // Вставляем оглавление после заголовка оглавления
+  tocBlock.prepend(output);
+
+  // Обработка при загрузке страницы
+  updateActiveLink();
+
+  // Обработка прокрутки страницы
+  window.addEventListener('scroll', updateActiveLink);
+
+  /* Скрыть/показать элементы Содержания статьи */
+  const tocShow = tocMain.querySelector('.toc__show');
+
+  const toggleTOC = function (evt) {
+    if (window.innerWidth < 1000) {
+      evt.target.classList.toggle('hide');
+      tocBlock.classList.toggle('hidden');
+    }
+  };
+
+  const hiddenTOC = () => { 
+    tocShow.addEventListener('click', toggleTOC);
+    
+    if (window.innerWidth > 1000) {
+      tocShow.classList.remove('hide');
+      tocBlock.classList.remove('hidden');
+    } else {
+      tocShow.classList.add('hide');
+      tocBlock.classList.add('hidden');
+    }
+  };
+
+  hiddenTOC();
+
+  window.addEventListener('resize', function () {
+    setTimeout(hiddenTOC, 1000);
+  });
 }

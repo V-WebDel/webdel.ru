@@ -1,0 +1,61 @@
+.article {
+  padding-bottom: 0;
+
+  &__wrap {
+    display: flex;
+    gap: 5rem;
+  }
+
+  &__main {
+    flex: 1 1 auto;
+    min-width: auto;
+  }
+
+  &__sidebar {
+    position: relative;
+    flex: 1 0 22rem;
+    max-width: 22rem;
+  }
+
+  @include laptop {
+    &__wrap {
+      flex-direction: column-reverse;
+      gap: 2rem;
+    }
+
+    &__main {
+      flex: 1 1 auto;
+      min-width: 100%;
+    }
+
+    &__sidebar {
+      flex: 1 0 100%;
+      max-width: 100%;
+    }
+  }
+
+  @include tablets {
+    
+    gap: 2rem;
+
+    &__main {
+      padding-right: 0; 
+    }
+  
+    &__sidebar {
+      flex: 1 0 100%;
+    }
+  }
+}
+
+.sidebar-block {
+  padding: 1.5rem;
+  background-color: $grey-light;
+  border-radius: 1rem;
+
+  &__title {
+    font-family: $font-accent;
+    font-weight: 700;
+    font-size: 22px;
+  }
+}

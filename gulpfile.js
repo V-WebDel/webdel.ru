@@ -204,6 +204,7 @@ function startwatch() {
     watch(['app/js/main.js']).on('change', browserSync.reload);
     watch(['app/pug/**/*.pug'], pug2html);
     watch(['app/img/**/*', '!app/img/webp/*'], webp);
+    watch(['app/SVG-for-sprite/*'], svgSprite);
 }
 
 

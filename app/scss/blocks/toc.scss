@@ -1,0 +1,99 @@
+.toc {
+
+  &__title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  &__show {
+    display: none;
+    width: 1.5rem;
+    height: 1.5rem;
+    padding: 0;
+    background-image: url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iIzAwNTc5MiIgZD0ibTExLjMgMTUuMy0yLjYtMi42Yy0uMzE2LS4zMTctLjM4Ny0uNjc5LS4yMTItMS4wODcuMTc1LS40MDkuNDg3LS42MTMuOTM3LS42MTNoNS4xNWMuNDUgMCAuNzYzLjIwNC45MzcuNjEzLjE3Ni40MDguMTA1Ljc3LS4yMTIgMS4wODdsLTIuNiAyLjZjLS4xLjEtLjIwOC4xNzUtLjMyNS4yMjVBLjk0Mi45NDIgMCAwIDEgMTIgMTUuNmEuOTQxLjk0MSAwIDAgMS0uMzc1LS4wNzUgMS4wMzggMS4wMzggMCAwIDEtLjMyNS0uMjI1WiIvPjwvc3ZnPg==);
+    background-position: center 60%;
+    background-size: 2rem;
+    background-repeat: no-repeat;
+    border: 2px solid $default;
+    border-radius: 0.25rem;
+    transform: scaleY(-1);
+    cursor: pointer;
+
+    &.hide {
+      transform: scaleY(1);
+    }
+  }
+
+  &__block {
+    margin-top: 1rem;
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    max-height: 40vh;
+    overflow-y: auto;
+    margin: 0;
+    padding-left: 1.25rem;
+
+    @-moz-document url-prefix() {
+      scrollbar-width: thin;
+      scrollbar-color: #7f7f7f var(--color-white);
+    }
+
+    &::-webkit-scrollbar {
+      width: 0.5rem;
+      height: 0.5rem;
+    }
+    
+    /* Стили для ползунка */
+    &::-webkit-scrollbar-thumb {
+      background-color: #7f7f7f;
+      border-radius: var(--radius-medium);
+
+      &:hover {
+        background-color: var(--color-grey-text);
+      }
+    }
+    
+    /* Стили для фона полосы прокрутки */
+    &::-webkit-scrollbar-track {
+      background-color: var(--color-white);
+      border-radius: var(--radius-medium);
+    }
+    
+    /* Стили для углов */
+    &::-webkit-scrollbar-corner {
+      background-color: var(--color-white);
+    }
+  }
+
+  &__item {
+    position: relative;
+    padding-left: 0;
+
+    &::before {
+      display: none;
+    }
+
+    &.active {
+      font-weight: 700;
+    }
+  }
+
+  &__btn {
+    margin-top: 1.5rem;
+  }
+
+  @include laptop {
+    &__inner {
+      padding: 1.5rem;
+    }
+
+    &__show {
+      display: block;
+    }
+  }
+}

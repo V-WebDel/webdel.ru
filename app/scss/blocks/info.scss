@@ -1,0 +1,80 @@
+.info {
+  margin-bottom: 2rem;
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    @include lst;
+    margin-top: 0.75rem;
+
+    &:not(:last-child) {
+      margin-bottom: 1rem;
+    }
+  }
+
+  &__item {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 1.4;
+
+    &--icon {
+      padding-left: 1.75rem;
+
+      &::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 0;
+        width: 1.25rem;
+        height: 1.25rem;
+        background-position: center;
+        background-size: contain;
+        background-repeat: no-repeat;
+        transform: translateY(-50%);
+      }
+    }
+
+    &--date {
+      &::before {
+        background-image: url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGZpbGw9IiNmZmZmZmYiIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggc3Ryb2tlPSIjMDA1NzkyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iMiIgZD0iTTMgOWgxOE03IDN2Mm0xMC0ydjJNNiAxMmgybTMgMGgybTMgMGgyTTYgMTVoMm0zIDBoMm0zIDBoMk02IDE4aDJtMyAwaDJtMyAwaDJNNi4yIDIxaDExLjZjMS4xMiAwIDEuNjggMCAyLjEwOC0uMjE4YTIgMiAwIDAgMCAuODc0LS44NzRDMjEgMTkuNDggMjEgMTguOTIgMjEgMTcuOFY4LjJjMC0xLjEyIDAtMS42OC0uMjE4LTIuMTA4YTIgMiAwIDAgMC0uODc0LS44NzRDMTkuNDggNSAxOC45MiA1IDE3LjggNUg2LjJjLTEuMTIgMC0xLjY4IDAtMi4xMDguMjE4YTIgMiAwIDAgMC0uODc0Ljg3NEMzIDYuNTIgMyA3LjA4IDMgOC4ydjkuNmMwIDEuMTIgMCAxLjY4LjIxOCAyLjEwOGEyIDIgMCAwIDAgLjg3NC44NzRDNC41MiAyMSA1LjA4IDIxIDYuMiAyMVoiLz48L3N2Zz4=);
+      }
+    }
+
+    &--read {
+      &::before {
+        background-image: url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iIzAwNTc5MiIgZD0iTTIzIDEyYzAgNi4wNzUtNC45MjUgMTEtMTEgMTFTMSAxOC4wNzUgMSAxMiA1LjkyNSAxIDEyIDFzMTEgNC45MjUgMTEgMTFaTTMuMDA3IDEyYTguOTkzIDguOTkzIDAgMSAwIDE3Ljk4NiAwIDguOTkzIDguOTkzIDAgMCAwLTE3Ljk4NiAwWiIvPjxwYXRoIGZpbGw9IiMwMDU3OTIiIGQ9Ik0xMiA1YTEgMSAwIDAgMC0xIDF2Ni40NjdzMCAuMjYuMTI3LjQ1N2MuMDg0LjE2Ni4yMTcuMzEuMzkuNDFsNC42MiAyLjY2OGExIDEgMCAwIDAgMS0xLjczMkwxMyAxMS44OFY2YTEgMSAwIDAgMC0xLTFaIi8+PC9zdmc+);
+      }
+    }
+
+    &--show {
+      &::before {
+        width: 1.5rem;
+        height: 1.5rem;
+        background-image: url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNSI+PHBhdGggZmlsbD0iIzAwNTc5MiIgZD0iTTExLjg1NyAxOS4yNThjNi40MTcgMCAxMC44NS01LjE4NiAxMC44NS02LjgwNyAwLTEuNjI4LTQuNDQtNi44MDYtMTAuODUtNi44MDZDNS41MjcgNS42NDUgMSAxMC44MjMgMSAxMi40NWMwIDEuNjIgNC41MiA2LjgwNyAxMC44NTcgNi44MDdabTAtMS4yNTVjLTUuMjM0IDAtOS40NjctNC40MzItOS40NjctNS41NTIgMC0uOTQ1IDQuMjMzLTUuNTUxIDkuNDY3LTUuNTUxIDUuMjEgMCA5LjQ2IDQuNjA2IDkuNDYgNS41NTEgMCAxLjEyLTQuMjUgNS41NTItOS40NiA1LjU1MlptMC0xLjExMmE0LjQ1NCA0LjQ1NCAwIDAgMCA0LjQ1Ni00LjQ1NiA0LjQ2IDQuNDYgMCAwIDAtOC45MiAwIDQuNDYgNC40NiAwIDAgMCA0LjQ2NCA0LjQ1NlptMC0yLjk3Yy0uODE4IDAtMS40NzctLjY2LTEuNDc3LTEuNDc4cy42NTktMS40NzcgMS40NzctMS40NzdjLjgxOCAwIDEuNDc3LjY2IDEuNDc3IDEuNDc3IDAgLjgxOC0uNjU5IDEuNDc4LTEuNDc3IDEuNDc4WiIvPjwvc3ZnPg==);
+      }
+    }
+  }
+
+  &__link {
+    padding: 0.25rem 0.5rem;
+    font-family: $font-accent;
+    font-weight: 700;
+    font-size: 14px;
+    color: $white;
+    background-color: $default;
+    border-radius: 0.5rem;
+  }
+
+  @include laptop {
+    &__list {
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.5rem;
+    }
+  }
+}
