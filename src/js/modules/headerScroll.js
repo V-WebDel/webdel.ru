@@ -1,109 +1,42 @@
 import { getTop } from './helpers/getTop.js';
-import { startScroll } from './helpers/startScroll.js';
-import { cancelScroll } from './helpers/cancelScroll.js';
 
-let offset = 10;
+/* Условие для элементов при прокрутке */
 const headerBlock = document.querySelector('.header');
-const blockMenu = document.querySelector('.header__menu');
-const openMenu = document.querySelector('.open-menu');
-const closeMenu = document.querySelector('.close-menu');
-
-
-const headerBlockScroll = () => {
-  if (headerBlock) {
-    headerBlock.classList.add('header--scroll');
-  }
-};
-
-
-const headerBlockNoScroll = () => {
-  if (headerBlock) {
-    headerBlock.classList.remove('header--scroll');
-  } 
-};
-
-
-const headerBlockHide= () => {
-  if (headerBlock) {
-    headerBlock.classList.add('header--hide');
-  }
-};
-
-
-const headerBlockShow = () => {
-  if (headerBlock) {
-    headerBlock.classList.remove('header--hide');
-  } 
-};
-
-
-/* Кнопки показать меню на мобильных */
-openMenu.addEventListener('click', function() {
-  blockMenu.classList.add('show');
-  headerBlock.setAttribute('aria-expanded', 'true');
-
-  closeMenu.focus();
-  
-  cancelScroll(); // Отключение скролла
-});
-
-/* Кнопки скрыть меню на мобильных */
-closeMenu.addEventListener('click', function() {
-  blockMenu.classList.remove('show');
-  headerBlock.setAttribute('aria-expanded', 'false');
-
-  openMenu.focus();
-
-  startScroll(); // Включение скролла
-});
-
-
-/* Высота при прокрутке */
-window.addEventListener('scroll', () => {
-  document.documentElement.style.setProperty(
-    '--scroll-y',
-    `${window.scrollY}px`
-  );
-});
-
-
-/* Условия для элементов при прокрутке */
-window.addEventListener('scroll', function () {
-  if (getTop() > offset) {
-    if (headerBlock) {
-      headerBlock.classList.add('header--scroll');
-    }
-  } else {
-    if (headerBlock) {
-      if (!blockMenu.classList.contains('show')) headerBlock.classList.remove('header--scroll');
-    } 
-  }
-});
-
+const btnUp = document.querySelector('.btn-up');
+const offsetBtnUp = 1000;
+let offset = 0;
 
 window.addEventListener('scroll', function () {
   const scrolled = getTop();
   const scrollUp = scrolled - offset;
+  if (headerBlock) {
 
-  if (scrolled > 100) {
     if (scrollUp > 0) {
-      headerBlockHide();
-      headerBlockScroll();
+      headerBlock.classList.add('header--hide');
+      headerBlock.classList.add('header--scroll');
     } else {
-      headerBlockShow();
+      headerBlock.classList.remove('header--hide');
+    }
+
+    if (scrolled > 10) {
+      headerBlock.classList.add('header--scroll');
+    } else {
+      headerBlock.classList.remove('header--scroll');
     }
   }
-
-  if (scrolled > 10) {
-    headerBlockScroll();
-  } else {
-    headerBlockNoScroll();
-  }
-
+  
   offset = scrolled;
+
+  if (btnUp) {
+    if (scrolled > offsetBtnUp) {
+      btnUp.classList.add('btn-up--show');
+    } else {
+      btnUp.classList.remove('btn-up--show');
+      btnUp.classList.remove('btn-up--top');
+    }
+  }
 });
 
 if (getTop() > 0) {
-  headerBlockScroll();
-  headerBlockShow();
+  headerBlock.classList.add('header--scroll');
 }
