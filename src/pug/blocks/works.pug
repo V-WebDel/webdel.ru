@@ -1,4 +1,4 @@
-section.section.section--accent.works
+section.section.section--accent.works 
   .container
     h2.title-text.title-text--reverse Похожие проекты
     .swiper-container.swiper-works
@@ -29,8 +29,9 @@ section.section.section--accent.works
               img(src="./img/portfolio/1.jpg" srcset="./img/webp/portfolio/1.webp" class="swiper-lazy")
             .work__name «Петербургская компьютерная помощь»</span>
 
-      .swiper-button-prev
-        +svg('arrow')
-      .swiper-button-next
-        +svg('arrow')
-      .swiper-pagination
+      .works__pagination
+        .swiper-button-prev
+          +svg('arrow')
+        .swiper-button-next
+          +svg('arrow')
+        .swiper-pagination

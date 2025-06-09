@@ -15,76 +15,31 @@
   }
 
   &__hello {
-    margin-bottom: 10px;
-    font-weight: 700;
-    font-size: 24px;
+    margin-bottom: 0.5rem;
+    font: var(--font-heading-3);
   }
 
   &__profession {
-    margin-bottom: 10px;
-    font-weight: 700;
-    font-size: 70px;
+    margin-bottom: 0.5rem;
+    font: var(--font-heading-mega);
   }
 
   &__text {
-    font-weight: 400;
-    font-size: 28px;
-    line-height: 1.2;
+    font: var(--font-title);
   }
 
-  @include laptop {
-
-    &__hello {
-      font-size: 22px;
-    }
-
-    &__profession {
-      font-size: 55px;
-      line-height: 1.2;
-    }
-  
-    &__text {
-      font-size: 24px;
-    }
-  }
 
   @include tablets {
-
     &__wrap {
       letter-spacing: 2px;
     }
 
     &__hello {
-      margin-bottom: 5px;
+      margin-bottom: 1rem;
     }
 
     &__profession {
-      font-size: 46px;
-    }
-
-    &__text {
-      font-size: 20px;
-    }
-  }
-
-  @include phones {
-
-    &__wrap {
-      letter-spacing: 1px;
-    }
-
-    &__hello {
-      margin-bottom: 15px;
-      font-size: 20px;
-    }
-
-    &__profession {
-      margin-bottom: 20px;
-      font-size: 36px;
-    }
-
-    &__text {
-      font-size: 18px;
+      margin-bottom: 1rem;
     }
   }
 }

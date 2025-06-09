@@ -5,39 +5,36 @@
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
+    gap: 0.25rem;
     @include lst;
-    margin-top: 50px;
-    margin-left: 0.25rem;
+    margin-top: 3rem;
   }
 
   &__item {
-    width: 33.33%;
+    width: 33%;
     height: auto;
     overflow: hidden;
-    padding-left: 0.25rem;
-    margin-bottom: 0.25rem;
   }
 
   @include laptop {
 
     &__list {
-      margin-top: 40px;
+      margin-top: 2.5rem;
     }
 
     &__item {
-      width: 50%;
+      width: calc(50% - 0.25rem);
     }
   }
 
   @include phones {
     &__list {
-      margin-top: 30px;
-      margin-left: 0;
+      margin-top: 2rem;
     }
 
     &__item {
-      width: 100%;
-      padding-left: 0;
+      width: 19rem;
+      margin: 0 auto;
     }
   }
 }
@@ -48,7 +45,7 @@
     display: block;
     overflow: hidden;
     height: 100%;
-    font-size: 20px;
+    font: var(--font-big-bold);
     text-decoration: none;
     transition: none;
 
@@ -59,7 +56,7 @@
 
           &::before {
             height: 100%;
-            background: rgba($white, 0.9)
+            background: rgba(255, 255, 255, 0.9)
           }
         }
         &__name {
@@ -73,8 +70,8 @@
     position: relative;
     display: block;
     padding-top: 150%;
-    background-color: $white;
-    transition: all 0.4s ease;
+    background-color: var(--color-white);
+    transition: transform 0.4s ease;
 
     &::before {
       content: '';
@@ -84,9 +81,9 @@
       z-index: 1;
       width: 100%;
       height: 0;
-      background: rgba(0,0,0, 0.75);
+      background-color: rgba(0, 0, 0, 0.75);
       transform: translate(-50%, -50%);
-      transition: all 0.4s ease;
+      transition: height $slowdown, background-color $slowdown;
     }
 
     img {
@@ -106,49 +103,51 @@
     z-index: 2;
     display: block;
     width: 100%;
-    padding: 20px;
-    font-family: $font-accent;
-    font-size: 20px;
-    font-weight: 700;
-    line-height: 1.2;
-    color: $default;
+    padding: 1.25rem;
+    font: var(--font-heading-3);
+    color: var(--color-default);
     letter-spacing: 1px;
     text-align: center;
     opacity: 0;
     transform: translate(-50%, -50%);
-    transition: $slowdown;
+    transition: opacity $slowdown;
   }
 
   @include laptop {
     margin-bottom: 1rem;
 
+    &:hover {
+      .example {
+        &__image {
+          transform: scale(1);
+
+          &::before {
+            background-color: rgba(255, 255, 255, 0.9)
+          }
+        }
+        &__name {
+          opacity: 1
+        }
+      }
+    }
+
     &__image {
       &::before {
-        display: none;
+        height: 100%;
+        background-color: rgba(255, 255, 255, 0)
       }
     }
 
     &__name {
       position: static;
       padding: 0.75rem 1rem;
-      font-size: 18px;
-      color: $white;
+      color: var(--color-white);
       opacity: 1;
       transform: translate(0, 0);
     }
   }
 
-  @include tablets {
-    // &__image {
-    //   height: 380px;
-    // }
-  }
-
   @include phones {
     margin-bottom: 1.5rem;
-
-    // &__image {
-    //   height: 450px;
-    // }
   }
 }

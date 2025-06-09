@@ -21,9 +21,7 @@
     margin-bottom: 10px;
 
     &_checkbox {
-      font-weight: 500;
-      font-size: 13px;
-      line-height: 1.2;
+      font: var(--font-small);
       color: #828282;
       text-align: center;
     }
@@ -31,12 +29,12 @@
   
   &__field, &__textarea {
     width: 100%;
-    margin-top: 5px;
-    padding: 12px;
-    font-weight: 500;
+    margin-top: 0.25rem;
+    padding: 0.75rem;
+    font: var(--font-medium-bold);
     color: darken($default, 10%);
-    border: 2px solid $light;
-    border-radius: 4px;
+    border: 2px solid var(--color-default);
+    border-radius: var(--radius-nano);
   }
 
   &__textarea {
@@ -47,16 +45,16 @@
     width: 100%;
     margin-top: 1rem;
     margin-bottom: 0.5rem;
-    padding: 18px 15px;
+    padding: 1rem 0.75rem;
     border: 2px solid #4dd6fc;
 
     &:hover {
-      background-color: $default;
+      background-color: var(--color-default);
     }
   }
 
   &__checkbox {
-    margin-right: 5px;
+    margin-right: 0.25rem;
   }
 
   &__success {
@@ -69,22 +67,20 @@
     z-index: 10;
     justify-content: center;
     align-items: center;
-    font-weight: 900;
-    font-size: 24px;
-    font-family: $font-accent;
-    color: $accent;
+    font: var(--font-heading-3);
+    color: var(--color-accent);
     text-transform: uppercase;
     
     span {
 
       &:last-child {
-        font-size: 20px;
+        font-size: 1.25rem;
         text-transform: none;
       }
     }
 
     & ~ * {
-      transition: all .5s ease;
+      transition: opacity .5s ease, filter .5s ease;
     }
 
     &_active {
@@ -101,14 +97,14 @@
   @include desktop {
     &_callback {
       &::before {
-        left: -30px;
+        left: -2rem;
       }
     }
   }
 
   @include laptop {
     &__wrap {
-      width: 250px;
+      width: 15rem;
     }
   }
 }
@@ -120,26 +116,17 @@
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  margin-top: 25px;
+  gap: 1rem;
+  margin-top: 3rem;
 
   &__filters {
-    margin-top: 15px;
+    margin-top: 1rem;
   }
 
   &__list {
     display: flex;
-
-    &--sort {
-      margin-top: 15px;
-    }
-
-    &--btns {
-      .form-filters__item {
-        &:not(:last-child) {
-          margin-right: 16px;
-        }
-      }
-    }
+    flex-wrap: wrap;
+    gap: 1rem;
   }
 
   &__edge {
@@ -149,16 +136,15 @@
     top: 0.5rem;
     height: 0.25rem;
     width: 4rem;
-    background-color: $grey;
-    border-radius: 10px;
+    background-color: var(--color-grey);
+    border-radius: var(--radius-small);
     transform: translateX(-50%);
   }
 
   &__btn-show {
     display: none;
-    font-weight: 700;
-    color: $default;
-    background-color: $white;
+    color: var(--color-default);
+    background-color: var(--color-white);
     text-transform: none;
   }
 
@@ -179,6 +165,8 @@
     }
 
     &__list {
+      gap: 0.5rem;
+      
       &--hide {
         position: absolute;
         left: 0;
@@ -187,10 +175,10 @@
         flex-wrap: wrap;
         justify-content: center;
         width: 100%;
-        padding: 30px;
-        padding-bottom: 10px;
-        background-color: $white;
-        border-radius: 24px 25px 0 0;
+        padding: 2rem;
+        padding-bottom: 0.5rem;
+        background-color: var(--color-white);
+        border-radius: var(--radius-medium) var(--radius-medium) 0 0;
         transform: translateY(100%);
         transition: transform $fastdown;
 
@@ -201,7 +189,7 @@
 
       &--sort {
         width: 100%;
-        justify-content: space-between;
+        justify-content: center;
       }
     }
 
@@ -221,20 +209,20 @@
 
     &__btn-show {
       display: block;
-      margin: 20px auto 0;
+      margin: 0 auto;
     }
   }
 
   @include phones {
     &__list {
       &--sort {
-        font-size: 15px;
+        font: var(--font-small);
       }
 
       &--btns {
         .form-filters__item {
           &:not(:last-child) {
-            margin-right: 5px;
+            margin-right: 0.25rem;
           }
         }
       }
@@ -255,8 +243,9 @@
     display: none;
 
     &:checked + .checkbox__new {
-      background-color: $accent;
-      border: 2px solid $accent;
+      background-color: var(--color-accent);
+      border: 2px solid var(--color-accent);
+
       svg {
         display: block;
       }
@@ -267,11 +256,11 @@
     position: absolute;
     top: 2px;
     left: 0;
-    width: 20px;
-    height: 20px;
-    background-color: $white;
-    border-radius: 20px;
-    border: 2px solid $black;
+    width: 1.25rem;
+    height: 1.25rem;
+    background-color: var(--color-white);
+    border-radius: var(--radius);
+    border: 2px solid var(--color-black);
 
     svg {
       position: absolute;
@@ -280,13 +269,13 @@
       display: none;
       width: 0.75rem;
       height: 0.75rem;
-      fill: $black;
+      fill: var(--color-black);
       transform: translate(-50%, -50%);
     }
   }
 
   &__label {
-    color: $black;
+    color: var(--color-black);
     background-color: transparent;
 
     &::before {
@@ -299,20 +288,13 @@
       height: 100%;
     }
   }
-
-  @include phones {
-    &__label {
-      font-size: 14px;
-    }
-  }
 }
 
 .radio {
   position: relative;
   display: flex;
   align-items: center;
-  font-family: $font-accent;
-  font-weight: 700;
+  font: var(--font-medium-medium);
   letter-spacing: 1px;
   cursor: pointer;
 
@@ -329,9 +311,9 @@
     align-items: center;
 
     svg {
-      width: 24px;
-      height: 24px;
-      fill: $white;
+      width: 1.5rem;
+      height: 1.5rem;
+      fill: var(--color-white);
     }
 
     &--reverse {
@@ -344,8 +326,8 @@
   &__label {
     position: relative;
     z-index: 1;
-    padding: 5px 10px;
-    color: $white;
+    padding: 0.25rem 0.75rem;
+    color: var(--color-white);
     white-space: nowrap;
     cursor: pointer;
   }
@@ -356,8 +338,8 @@
 
   &--btn {
     overflow: hidden;
-    border: 2px solid $white;
-    border-radius: 10px;
+    border: 2px solid var(--color-white);
+    border-radius: var(--radius-small);
 
     .radio__default {
       & + .radio__new {
@@ -379,11 +361,11 @@
           display: block;
     
           &::before {
-            background-color: $white;
+            background-color: var(--color-white);
           }
 
           & + .radio__label {
-            color: $default;
+            color: var(--color-default);
           }
         }
       }
@@ -396,11 +378,11 @@
         display: block;
   
         &::before {
-          background-color: $white;
+          background-color: var(--color-white);
         }
   
         & + .radio__label {
-          color: $default;
+          color: var(--color-default);
         }
       }
     }
@@ -408,15 +390,8 @@
 
   @include tablets {
     &--btn {
-      margin-left: 5px;
-      margin-right: 5px;
-      margin-bottom: 10px;
-      background-color: $default;
-      border: 2px solid $default;
-
-      &:not(:last-child) {
-        margin-right: 5px;
-      }
+      background-color: var(--color-default);
+      border: 2px solid var(--color-default);
   
       .radio__default {
         & + .radio__new {
@@ -438,11 +413,11 @@
             display: block;
       
             &::before {
-              background-color: $white;
+              background-color: var(--color-white);
             }
   
             & + .radio__label {
-              color: $default;
+              color: var(--color-default);
             }
           }
         }
@@ -455,11 +430,11 @@
           display: block;
     
           &::before {
-            background-color: $white;
+            background-color: var(--color-white);
           }
     
           & + .radio__label {
-            color: $default;
+            color: var(--color-default);
           }
         }
       }

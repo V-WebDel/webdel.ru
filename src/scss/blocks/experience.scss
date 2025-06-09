@@ -3,7 +3,7 @@
   &__wrap {
     display: flex;
     flex-direction: column;
-    margin-top: 40px;
+    margin-top: 2.5rem;
   }
 
   &__row {
@@ -11,7 +11,7 @@
     flex-wrap: wrap;
 
     &:not(:last-child) {
-      border-bottom: 1px solid $light;
+      border-bottom: 1px solid var(--color-blue);
     }
   }
 
@@ -21,8 +21,7 @@
     &--main {
       width: 35%;
       padding-right: 2rem;
-      font-family: $font-accent;
-      border-right: 1px solid $light;
+      border-right: 1px solid var(--color-blue);
     }
 
     &--duties {
@@ -31,25 +30,23 @@
     }
   }
 
-  &__time {
-    font-size: 18px;
-  }
-
   &__company {
-    margin-bottom: 1.5rem;
-    font-size: 40px;
-    line-height: 1.2;
+    margin-bottom: 1.25rem;
+    font: var(--font-name);
   }
 
   &__post {
     margin-bottom: 1.5rem;
-    font-weight: 700;
-    font-size: 24px;
+    font: var(--font-heading-3);
+  }
+
+  &__time {
+    font: var(--font-small);
   }
 
   &__content {
     margin-bottom: 2rem;
-    font-size: 20px;
+    font: var(--font-big);
 
     p {
       margin-bottom: 2rem;
@@ -61,7 +58,7 @@
   
       li {
         position: relative;
-        padding-left: 1rem;
+        padding-left: 1.25rem;
   
         &:not(:last-child) {
           margin-bottom: 1rem;
@@ -70,12 +67,13 @@
         &::before {
           content: '';
           position: absolute;
-          top: 10px;
+          top: 50%;
           left: 0;
-          width: 6px;
-          height: 6px;
-          background-color: $default;
+          width: 0.5rem;
+          height: 0.5rem;
+          background-color: var(--color-default);
           border-radius: 50%;
+          transform: translateY(-50%)
         }
       }
     }
@@ -84,7 +82,6 @@
   &__links {
     @include lst;
     margin-bottom: 2rem;
-    font-size: 20px;
 
     &-item {
       &:not(:last-child) {
@@ -92,12 +89,11 @@
       }
 
       a {
-        font-weight: 700;
-        font-family: $font-accent;
-        color: $accent;
+        font: var(--font-heading-3);
+        color: var(--color-accent);
 
         &:hover, &:focus {
-          color: darken($accent, 20%);
+          color: var(--color-accent-hover);
         }
       }
     }
@@ -120,23 +116,17 @@
       }
     }
 
-    &__time {
-      font-size: 16px;
-    }
   
     &__company {
       margin-bottom: 1rem;
-      font-size: 32px;
     }
   
     &__post {
       margin-bottom: 1rem;
-      font-size: 20px;
     }
   
     &__content, &__links {
       margin-bottom: 1rem;
-      font-size: 18px;
     }
   }
 

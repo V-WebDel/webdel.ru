@@ -95,12 +95,12 @@
               </ul>
               <button class="header__close-menu close-menu" type="button" aria-label="Закрыть меню" tabindex="4">
                 <span class="close-menu__line"></span>
-                <span class="IH">Закрыть меню</span>
+                <span class="visually-hidden">Закрыть меню</span>
               </button>
             </nav>
             <button class="header__open-menu open-menu" type="button" aria-label="Открыть меню" tabindex="1">
               <span class="open-menu__line"></span>
-              <span class="IH">Открыть меню</span>
+              <span class="visually-hidden">Открыть меню</span>
             </button>
           </div>
         </div>
@@ -109,10 +109,11 @@
     <main>
       <section class="section contacts">
         <div class="container">
-          <h2 class="title-text">Есть вопросы?</h2>
+          <h1 class="visually-hidden">Контакты</h1>
+          <p class="title-text">Есть вопросы?</p>
           <div class="contacts__wrap">
             <div class="contacts__block contacts__block_list">
-              <h3 class="contacts__title">Мои контактные данные</h3>
+              <h2 class="contacts__title">Мои контактные данные:</h2>
               <ul class="contacts__list">
                 <li class="contacts__item contacts__item_phone">
                   <span>
@@ -138,26 +139,6 @@
                   <a class="contacts__link" href="https://t.me/viktorkryzhnyi">@viktorkryzhnyi</a>
                 </li>
               </ul>
-            </div>
-            <div class="contacts__block contacts__block_form">
-              <h3 class="contacts__title">Форма обратной связи</h3>
-              <form class="form form_callback">
-                <div class="form__wrap">
-                  <label class="form__label">
-                    <input class="form__field" name="name_user" type="text" placeholder="Ваше имя" required>
-                  </label>
-                  <label class="form__label">
-                    <input class="form__field" name="phone_user" type="tel" placeholder="Ваш телефон" required>
-                  </label>
-                  <label class="form__label">
-                    <textarea class="form__textarea" name="text_user" rows="6" placeholder="Ваш вопрос"></textarea>
-                  </label>
-                  <button class="btn form__btn" type="submit">Отправить </button>
-                  <label class="form__label form__label_checkbox">
-                    <input class="form__checkbox" type="checkbox" name="checkbox" value="ready" checked required>Нажимая на кнопку, вы даете согласие на обработку своих персональных данных
-                  </label>
-                </div>
-              </form>
             </div>
           </div>
         </div>

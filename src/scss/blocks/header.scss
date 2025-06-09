@@ -21,17 +21,17 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    height: 90px;
+    height: 5.5rem;
   }
 
   @include tablets {
     &__wrap {
-      height: 70px;
+      height: 4.5rem;
     }
 
     &__menu {
       transform: translateX(100%);
-      transition: transform $slowdown, background $slowdown;
+      transition: transform $slowdown, background-color $slowdown;
 
       &.show {
         transform: translateX(0);

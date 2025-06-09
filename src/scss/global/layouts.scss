@@ -29,15 +29,28 @@
 }
 
 
-/* Sections */
+/* Section */
 .section {
-  margin-bottom: 4rem;
+  padding: 5rem 0;
+
+  &--accent {
+    background-color: var(--color-default);
+  }
+
+  &--full {
+    flex: 1;
+    padding: 5rem 0;
+  }
 
   @include laptop {
-    margin-bottom: 3rem;
+    padding: 4rem 0;
   }
 
   @include tablets {
-    margin-bottom: 2rem;
+    padding: 2.5rem 0;
+
+    &--full {
+      padding: 2.5rem 0;
+    }
   }
 }

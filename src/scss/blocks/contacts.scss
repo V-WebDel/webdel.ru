@@ -1,10 +1,10 @@
 .contacts {
-  padding: 70px;
+  padding: 6rem 0;
 
   &__wrap {
     display: flex;
-    justify-content: space-between;
-    margin-top: 40px;
+    justify-content: center;
+    margin-top: 5rem;
   }
 
   &__block {
@@ -32,24 +32,22 @@
   }
 
   &__title {
-    margin-bottom: 40px;
-    font-weight: 700;
-    font-size: 22px;
-    font-family: $font-accent;
+    margin-bottom: 2.5rem;
+    font: var(--font-heading-3);
     text-align: center;
   }
 
   &__list {
     display: flex;
     flex-direction: column;
+    align-items: center;
     @include lst;
   }
 
   &__item {
     position: relative;
     padding-left: 50px;
-    font-weight: 400;
-    font-size: 24px;
+    font: var(--font-mega);
     letter-spacing: 1px;
 
     &_phone {
@@ -73,14 +71,14 @@
     position: absolute;
     top: 0;
     left: 0;
-    width: 36px;
-    height: 36px;
-    margin-right: 5px;
-    fill: $default;
+    width: 2.25rem;
+    height: 2.25rem;
+    margin-right: 0.25rem;
+    fill: var(--color-default);
   }
 
   &__link {
-    color: $default;
+    color: var(--color-default);
     text-decoration: none;
 
     &:hover {
@@ -91,17 +89,11 @@
 
   @include laptop {
     &__item {
-      padding-left: 40px;
-      font-size: 20px;
+      padding-left: 2.5rem;
 
       &:not(:last-child) {
-        margin-bottom: 30px;
+        margin-bottom: 2rem;
       }
-    }
-
-    &__svg {
-      width: 30px;
-      height: 30px;
     }
   }
 
@@ -113,18 +105,13 @@
 
     &__block {
       width: 100%;
-      margin-top: 30px;
+      margin-top: 2rem;
 
       &_form {
         &::before {
           display: none;
         }
       }
-    }
-
-    &__title {
-      margin-bottom: 20px;
-      font-size: 18px;
     }
 
     &__list {
@@ -134,20 +121,26 @@
     }
 
     &__item {
+      padding-left: 2rem;
+      font: var(--font-big);
+
       &:not(:last-child) {
-        margin-bottom: 25px;
+        margin-bottom: 1.5rem;
       }
+    }
+
+    &__svg {
+      width: 1.5rem;
+      height: 1.5rem;
     }
   }
 
   @include phones {
-    padding: 40px 0;
+    padding: 2.5rem 0;
 
     &__item {
-      font-size: 18px;
-
       &:not(:last-child) {
-        margin-bottom: 20px;
+        margin-bottom: 1.25rem;
       }
     }
   }

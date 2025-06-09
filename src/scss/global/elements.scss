@@ -1,20 +1,19 @@
 .btn {
   display: block;
-  padding: 10px 40px;
-  font-weight: 400;
-  font-size: 18px;
-  color: $white;
+  padding: 0.5rem 2.5rem;
+  font: var(--font-medium-bold);
+  color: var(--color-white);
   text-transform: uppercase;
-  background-color: $accent;
-  border: 2px solid $white;
-  border-radius: 8px;
-  transition: $slowdown;
+  background-color: var(--color-accent);
+  border: 2px solid var(--color-white);
+  border-radius: var(--radius-small);
+  transition: background-color $slowdown, color $slowdown;
   cursor: pointer;
 
   &:hover, &:focus {
-    color: $white;
+    color: var(--color-white);
     text-decoration: none;
-    background-color: darken($accent, 10%);
+    background-color: var(--color-accent-hover);
   }
 
   &:active {
@@ -28,73 +27,34 @@
   justify-content: center;
   align-items: center;
   padding: 0.75rem 2.5rem;
-  color: $default;
+  color: var(--color-default);
   text-align: center;
   background: none;
   border: none;
   border-radius: 1rem;
 
   &:hover, &:focus {
-    color: $accent;
-    background-color: $white;
+    color: var(--color-accent);
+    background-color: var(--color-white);
   }
 }
 
-a {
-  color: $default;
-  text-decoration: none;
-}
-
-   
-h1, h2, h3, h4 {
-  margin-top: 0;
-  font-weight: 700;
-  line-height: 1.2;
-}
-
-p {
-  margin-top: 0;
-}
   
 .title-text {
   position: relative;
   margin-bottom: 0;
-  font-size: 34px;
-  font-family: $font-accent;
-  line-height: 1.2;
+  font: var( --font-heading-2);
   text-align: center;
   text-transform: uppercase;
   letter-spacing: 2px;
 
   &--reverse {
-    color: $white;
-  }
-
-  &--tax {
-    font-size: 30px;
-    color: $white;
-
-    a {
-      color: $white;
-      text-decoration: none;
-
-      &:hover {
-        color: darken($white, 10%);
-      }
-    }
-  }
-
-  @include laptop {
-    font-size: 30px;
-  }
-
-  @include phones {
-    font-size: 28px;
+    color: var(--color-white);
   }
 }
   
 .text-accent {
-  color: $accent;
+  color: var(--color-accent);
 }
 
 .text-up {
@@ -106,33 +66,6 @@ p {
 }
 
 
-/* Section */
-.section {
-  padding: 80px 0;
-
-  &--accent {
-    background-color: $default;
-  }
-
-  &--full {
-    flex: 1;
-    padding: 80px 0;
-  }
-
-  @include laptop {
-    padding: 60px 0;
-  }
-
-  @include tablets {
-    padding: 40px 0;
-
-    &--full {
-      padding: 40px 0;
-    }
-  }
-}
-
-
 /* Logotype */
 .logo {
 
@@ -141,7 +74,7 @@ p {
     flex-direction: column;
     align-items: center;
     line-height: 1;
-    color: $white;
+    color: var(--color-white);
     letter-spacing: 1px;
     text-decoration: none;
 
@@ -153,22 +86,22 @@ p {
 
   &__name {
     font-weight: 700;
-    font-size: 40px;
-    font-family: $font-accent;
+    font-size: 2.5rem;
+    font-family: var(--font-accent);
   }
 
   &__description {
-    font-size: 15px;
+    font-size: 1rem;
     font-weight: 300;
   }
 
   @include laptop {
     &__name {
-      font-size: 34px;
+      font-size: 2rem;
     }
 
     &__description {
-      font-size: 13px;
+      font-size: 0.75rem;
     }
   }
 }
