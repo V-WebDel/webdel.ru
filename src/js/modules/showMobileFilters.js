@@ -8,7 +8,6 @@ if(formFilters) {
 
   const sidebarFilters = formFilters.querySelector('.form-filters__filters');
   const sidebarOverlay = formFilters.querySelector('.form-filters__overlay');
-  const sidebarEdge = formFilters.querySelector('.form-filters__edge');
   const sidebarList = formFilters.querySelector('.form-filters__list--hide');
   const btnShowFilters = formFilters.querySelector('.form-filters__btn-show');
 
@@ -16,6 +15,7 @@ if(formFilters) {
     btnShowFilters.addEventListener('click', function (event) {
       event.preventDefault();
       sidebarFilters.classList.add('show');
+      sidebarOverlay.classList.remove('hidden');
   
       setTimeout(() => { sidebarList.classList.add('show'); }, 200);
   
@@ -27,15 +27,8 @@ if(formFilters) {
     sidebarOverlay.addEventListener('click', function (event) {
       event.preventDefault();
       sidebarFilters.classList.remove('show');
-  
-      startScroll(); // Включение скролла
-    });
-  }
-
-  if(sidebarOverlay) {
-    sidebarEdge.addEventListener('click', function () {
-      sidebarFilters.classList.remove('show');
       sidebarList.classList.remove('show');
+      sidebarOverlay.classList.add('hidden');
   
       startScroll(); // Включение скролла
     });
