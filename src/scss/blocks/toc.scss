@@ -15,7 +15,7 @@
     background-position: center 60%;
     background-size: 2rem;
     background-repeat: no-repeat;
-    border: 2px solid $default;
+    border: 2px solid var(--color-default);
     border-radius: 0.25rem;
     transform: scaleY(-1);
     cursor: pointer;

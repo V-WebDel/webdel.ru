@@ -42,18 +42,15 @@
   &__content {
     display: flex;
     flex-direction: column;
-    font-family: $font-accent;
   }
 
   &__name {
-    margin-bottom: 0.5rem;
-    font-weight: 700;
-    font-size: 22px;
-    line-height: 1.2;
-    color: $default;
+    margin-bottom: 0.75rem;
+    font: var(--font-big-bold);
+    color: var(--color-default);
 
     &:hover, &:focus {
-      color: $accent;
+      color: var(--color-accent);
     }
   }
 
@@ -63,20 +60,13 @@
     justify-content: space-between;
     align-items: center;
     gap: 1rem;
-    font-family: $font-accent;
-    color: $default;
+    font: var(--font-medium);
+    color: var(--color-default);
   }
 
   @include phones {
     &__image {
       margin-bottom: 0.5rem;
-    }
-    &__name {
-      font-size: 18px;
-    }
-
-    &__info {
-      font-size: 12px;
     }
   }
 }

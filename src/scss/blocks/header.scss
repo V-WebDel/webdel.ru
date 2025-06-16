@@ -8,8 +8,8 @@
   transition: transform $slowdown;
 
   &--scroll {
-    background-color: $default;
-    box-shadow: $shadow-small;
+    background-color: var(--color-default);
+    box-shadow: var(--box-shadow-nano);
   }
 
   &--hide {

@@ -9,6 +9,7 @@ import './modules/showMobileFilters.js';
 import './modules/toc.js';
 import './modules/swiper.js';
 import './modules/animationGSAP.js';
+import './modules/sidebar.js';
 
 onResizeBreakpoints({
   800: () => {

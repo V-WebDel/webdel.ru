@@ -5,8 +5,9 @@ import concat from "gulp-concat";
 const listScripts = [
   'src/libs/svgxuse-master/svgxuse.min.js',
   'node_modules/swiper/swiper-bundle.min.js',
- 'node_modules/gsap/dist/gsap.min.js',
- 'node_modules/gsap/dist/ScrollTrigger.min.js',
+  'node_modules/gsap/dist/gsap.min.js',
+  'node_modules/gsap/dist/ScrollTrigger.min.js',
+  'node_modules/hc-sticky/dist/hc-sticky.js',
 ];
 
 export const js = () => {

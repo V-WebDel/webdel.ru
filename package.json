@@ -45,5 +45,8 @@
     "sass": "^1.62.0",
     "swiper": "^8.4.7",
     "webpack-stream": "^7.0.0"
+  },
+  "dependencies": {
+    "hc-sticky": "^2.2.7"
   }
 }

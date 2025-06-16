@@ -54,4 +54,4 @@ export const enableSwipeToClose = (elementMain, overlay, elementWrap, elementInn
     resetModalPosition();
     startY = currentY = translateY = 0;
   });
-}
+};

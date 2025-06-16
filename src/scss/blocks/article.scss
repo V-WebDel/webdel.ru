@@ -35,7 +35,6 @@
   }
 
   @include tablets {
-    
     gap: 2rem;
 
     &__main {
@@ -50,12 +49,10 @@
 
 .sidebar-block {
   padding: 1.5rem;
-  background-color: $grey-light;
+  background-color: var(--color-grey-light);
   border-radius: 1rem;
 
   &__title {
-    font-family: $font-accent;
-    font-weight: 700;
-    font-size: 22px;
+    font: var(--font-heading-3);
   }
 }
