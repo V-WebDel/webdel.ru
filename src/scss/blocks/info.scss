@@ -9,7 +9,7 @@
     margin-top: 0.75rem;
 
     &:not(:last-child) {
-      margin-bottom: 1rem;
+      margin-bottom: 2rem;
     }
   }
 
@@ -64,9 +64,10 @@
     color: var(--color-white);
     background-color: var(--color-default);
     border-radius: 0.5rem;
+    transition: background-color $fastdown;
 
     &:hover, &:focus {
-      background-color: var(--color-default-hover);
+      background-color: var(--color-accent);
     }
   }
 
