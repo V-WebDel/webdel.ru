@@ -8,7 +8,7 @@ if (wrapSidebars.length && toc) {
   wrapSidebars.forEach(wrapSidebar => {
     new hcSticky(toc, {
       stickTo: wrapSidebar,
-      top: 24,
+      top: 40,
       bottomEnd: true,
       followScroll: false,
       responsive: {

@@ -91,13 +91,13 @@
   .wp-block-quote {
     margin: 0;
     margin-bottom: 2rem;
-    padding: 2.5rem;
+    padding: 2rem;
     font: var(--font-big-bold);
     background-color: var(--color-accent);
     border-radius: 2rem;
 
     p {
-      margin-bottom: 1rem;
+      margin-bottom: 0;
     }
 
     cite {

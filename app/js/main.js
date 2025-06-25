@@ -136,7 +136,7 @@ eval("__webpack_require__.r(__webpack_exports__);\n/* harmony import */ var _hel
   \***********************************/
 /***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
 
-eval("__webpack_require__.r(__webpack_exports__);\n/* global hcSticky */\r\n\r\n/* Липкий сайдбар */\r\nconst wrapSidebars = document.querySelectorAll('.article__sidebar');\r\nconst toc = document.querySelector('.toc');\r\n\r\nif (wrapSidebars.length && toc) {\r\n  wrapSidebars.forEach(wrapSidebar => {\r\n    new hcSticky(toc, {\r\n      stickTo: wrapSidebar,\r\n      top: 24,\r\n      bottomEnd: true,\r\n      followScroll: false,\r\n      responsive: {\r\n        800: {\r\n          disable: true\r\n        }\r\n      }\r\n    });\r\n  });\r\n}\n\n//# sourceURL=webpack://start_template_2022/./src/js/modules/sidebar.js?");
+eval("__webpack_require__.r(__webpack_exports__);\n/* global hcSticky */\r\n\r\n/* Липкий сайдбар */\r\nconst wrapSidebars = document.querySelectorAll('.article__sidebar');\r\nconst toc = document.querySelector('.toc');\r\n\r\nif (wrapSidebars.length && toc) {\r\n  wrapSidebars.forEach(wrapSidebar => {\r\n    new hcSticky(toc, {\r\n      stickTo: wrapSidebar,\r\n      top: 40,\r\n      bottomEnd: true,\r\n      followScroll: false,\r\n      responsive: {\r\n        800: {\r\n          disable: true\r\n        }\r\n      }\r\n    });\r\n  });\r\n}\n\n//# sourceURL=webpack://start_template_2022/./src/js/modules/sidebar.js?");
 
 /***/ }),
 
