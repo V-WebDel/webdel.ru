@@ -185,6 +185,9 @@
     }
 
     & > span {
+      display: flex;
+      align-items: center;
+      
       & > a {
         padding-left: 0.5rem;
       }

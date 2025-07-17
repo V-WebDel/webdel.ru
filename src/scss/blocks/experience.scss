@@ -37,11 +37,12 @@
 
   &__post {
     margin-bottom: 1.5rem;
-    font: var(--font-heading-3);
+    font: var(--font-title);
+    font-style: italic;
   }
 
   &__time {
-    font: var(--font-small);
+    font: var(--font-small-bold);
   }
 
   &__content {

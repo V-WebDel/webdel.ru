@@ -75,7 +75,7 @@ $shadow-small: 0 8px 16px rgba($black, 0.2);
 
   --font-menu-text: 300 0.75rem/1.2 var(--font-accent);
 
-  --font-name: 400 2.5rem /1.2 var(--font-accent);
+  --font-name: 700 2rem /1.2 var(--font-accent);
   
   --font-title: 400 1.75rem /1.2 var(--font-default);
   --font-title-bold: 700 1.75rem /1.2 var(--font-default);
@@ -115,6 +115,8 @@ $shadow-small: 0 8px 16px rgba($black, 0.2);
     --font-heading-4: 700 1rem/1.2 var(--font-accent);
 
     --font-menu-text: 300 1rem/1.2 var(--font-accent);
+
+    --font-name: 700 1.5rem /1.2 var(--font-accent);
 
     --font-title: 400 1.25rem/1.2 var(--font-default);
     --font-title-bold: 700 1.25rem/1.2 var(--font-default);
