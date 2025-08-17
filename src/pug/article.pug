@@ -9,11 +9,12 @@ html
 
     .wrapper
       
-      .inner.inner--top
-        include blocks/header.pug
-        include blocks/heading.pug
-
+      include blocks/header.pug
+      
       main
+        .inner.inner--top
+          include blocks/heading.pug
+
         include blocks/breadcrumb.pug
         include blocks/article.pug
         include blocks/infographic.pug
