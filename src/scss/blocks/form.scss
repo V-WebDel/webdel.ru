@@ -135,6 +135,7 @@
     background-color: var(--color-grey);
     border-radius: var(--radius-small);
     transform: translateX(-50%);
+    touch-action: none;
   }
 
   &__btn-show {
@@ -142,6 +143,20 @@
     color: var(--color-default);
     background-color: var(--color-white);
     text-transform: none;
+  }
+
+  &__filters, &__overlay, &__list--hide {
+    overscroll-behavior: contain;
+  }
+
+  &__list--hide {
+    max-height: 75vh;
+    overflow: auto;
+    -webkit-overflow-scrolling: touch;
+
+    &.is-dragging {
+      touch-action: none; /* Android/Chrome/Firefox. На iOS частично, но не мешает */
+    }
   }
 
   @include tablets {

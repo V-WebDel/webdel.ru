@@ -1,10 +1,8 @@
 /* Функции для отмены прокрутки документа */
 export const cancelScroll = () => {
-  const body = document.body;
-
-  const scrollY = document.documentElement.style.getPropertyValue('--scroll-y');
-
-  body.style.position = 'fixed';
-  body.style.top = `-${scrollY}`;
-  // body.style.overflowY = `hidden`;
+  const y = window.scrollY;
+  document.documentElement.style.scrollBehavior = 'auto';
+  document.body.dataset.scrollY = y;
+  document.body.classList.add('scroll-lock');
+  document.body.style.top = `-${y}px`;
 };
