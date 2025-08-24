@@ -340,3 +340,32 @@
     left: 1.5rem;
   }
 }
+
+/* Scrollbar styles */
+.scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #CBCBCB rgba(#232323, 0.2);
+
+  &::-webkit-scrollbar {
+    width: 0.25rem;
+    height: 0.25rem;
+  }
+  
+  &::-webkit-scrollbar-thumb {
+    background-color: #CBCBCB;
+    border-radius: 0.25rem;
+  }
+  
+  &::-webkit-scrollbar-thumb:hover {
+    background-color: #e8e8e5;
+  }
+  
+  &::-webkit-scrollbar-track {
+    background-color: rgba(#232323, 0.4);
+    border-radius: 0.25rem;
+  }
+  
+  &::-webkit-scrollbar-corner {
+    background-color: #CBCBCB;
+  }
+}

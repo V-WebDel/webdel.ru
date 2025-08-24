@@ -1,0 +1,24 @@
+.modal
+  .modal__overlay.hidden
+    
+    .modal__wrap.modal__wrap--examples.hidden
+      .modal__block.scrollbar
+        .modal__inner.modal__inner--examples
+          button.no-btn.modal__close.modal-close
+            +svg('close')
+          
+          .modal-examples
+            .modal-examples__title Петербургская компьютерная помощь
+
+            .modal-examples__content
+              .modal-examples__description Многостраничный сайт для компании «Петербургская компьютерная помощь»
+              .modal-examples__text
+                ul 
+                  li Верстка шаблона с использованием Bootstrap 4
+                  li Правки после посадки верстки на CMS WordPress
+                  li Наполнение сайта контентом
+                  li Добавление новых секций
+                
+                a(href="/").modal-examples__link pkp-service.ru
+            .modal-examples__image
+              +image('portfolio/', '26_screen', 'jpg', 'Скрин сайта', 'Перейти на проект')
