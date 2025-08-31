@@ -1,5 +1,6 @@
 import { onResizeBreakpoints } from './modules/onResizeBreakpoints.js';
 import { enableSwipeToClose } from './modules/swipeToClose.js';
+import { initTypeLine } from './modules/typeline.js';
 import { startScroll } from './modules/helpers/startScroll.js';
 import { cancelScroll } from './modules/helpers/cancelScroll.js';
 
@@ -44,6 +45,14 @@ function initSwipeOnce() {
 
 // Инициализация один раз на старте
 initSwipeOnce();
+
+// Инициализация печать и удаление слов
+initTypeLine('.typeline', {
+  deleteDelay: 80,
+  typeDelay: 90,
+  holdBefore: 400,
+  holdAfter: 300
+});
 
 // (опционально) если вам нужно включать поведение только < 800px —
 // используйте брейкпоинт, но с защитой от повторной инициализации.

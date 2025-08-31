@@ -1,6 +1,4 @@
 .info {
-  margin-bottom: 2.5rem;
-
   &__list {
     display: flex;
     flex-direction: column;
@@ -72,8 +70,6 @@
   }
 
   @include laptop {
-    margin-bottom: 1.5rem;
-
     &__list {
       flex-direction: row;
       flex-wrap: wrap;

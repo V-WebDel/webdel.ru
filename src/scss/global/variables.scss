@@ -94,6 +94,9 @@ $shadow-small: 0 8px 16px rgba($black, 0.2);
   --font-medium-medium: 500 18px /1.4 var(--font-default);
   --font-medium-bold: 700 18px /1.4 var(--font-default);
   
+  --font-accent-medium: 400 18px/1.2 var(--font-accent);
+  --font-accent-medium-bold: 700 18px/1.2 var(--font-accent);
+
   --font-small: 400 14px /1.4 var(--font-default);
   --font-small-light: 300 14px /1.4 var(--font-default);
   --font-small-bold: 700 14px /1.4 var(--font-default);
@@ -108,6 +111,10 @@ $shadow-small: 0 8px 16px rgba($black, 0.2);
   }
 
   @media screen and (max-width: 50rem) {
+    // Radius
+    --radius-big:         1rem;
+
+    // Typography
     --font-heading-mega: 700 2.5rem/1.2 var(--font-accent);
     --font-heading-1: 700 1.75rem/1.2 var(--font-accent);
     --font-heading-2: 700 1.5rem/1.2 var(--font-accent);
@@ -130,6 +137,9 @@ $shadow-small: 0 8px 16px rgba($black, 0.2);
     --font-medium: 400 16px/1.2 var(--font-default);
     --font-medium-bold: 700 16px/1.2 var(--font-default);
     
+    --font-accent-medium: 400 16px/1.2 var(--font-accent);
+    --font-accent-medium-bold: 700 16px/1.2 var(--font-accent);
+
     --font-small: 400 12px/1.2 var(--font-default);
     --font-small-bold: 700 12px/1.2 var(--font-default);
   }

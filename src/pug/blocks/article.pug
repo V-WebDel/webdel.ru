@@ -40,6 +40,24 @@ section.section.article
           p Definition
           cite “Positioned at the cutting edge of academic assistance technology, myStylus offers a suite of services designed to significantly enhance the quality of student work.”
 
+      .navpost.navpost--mobile
+        .navpost__inner.sidebar-block
+          .navpost__article
+            .navpost__title Предыдущая статья:
+            a(href="/").navpost__link
+              .navpost__image
+                img(src="./img/articles/1.png", alt="image")
+              .navpost__name Что такое сайт "под ключ" и как проходит работа с заказчиком
+          .navpost__article
+            .navpost__title Следующая статья:
+            a(href="/").navpost__link
+              .navpost__image
+                img(src="./img/articles/2.png", alt="image")
+              .navpost__name Пошаговый план: как я создаю сайт на WordPress от идеи до запуска
+      
       aside.article__sidebar
-        include info.pug
-        include toc.pug
+        include sidebar/info.pug
+
+        .sticky-sidebar
+          include sidebar/toc.pug
+          include sidebar/navpost.pug

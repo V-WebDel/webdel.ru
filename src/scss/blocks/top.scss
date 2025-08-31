@@ -19,8 +19,16 @@
   }
 
   &__profession {
+    position: relative;
     margin-bottom: 0.5rem;
     font: var(--font-heading-mega);
+    font-variant-ligatures: none;
+    
+    .typeline {
+      position: relative;
+      margin-right: 0.25rem;
+      white-space: nowrap;
+    }
   }
 
   &__text {

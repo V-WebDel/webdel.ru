@@ -14,23 +14,21 @@
   }
 
   &__block {
-    &_left {
+    &--left {
       width: 45%;
     }
-    &_center {
+    &--center {
       width: 34%;
     }
-    &_right {
+    &--right {
       width: 18%;
     }
-    &_image {
+    &--image {
       flex: 0 1 auto;
       width: 55%;
 
       a.project__image {
         &:hover, &:focus {
-          border: 3px solid darken($accent, 20%);;
-
           img {
             transform: scale(1.1);
           }
@@ -98,6 +96,7 @@
   &__image {
     display: block;
     overflow: hidden;
+    border-radius: var(--radius);
     box-shadow: var(--box-shadow);
     transition: border $fastdown;
 
@@ -149,7 +148,7 @@
       &_left {
         width: 50%;
       }
-      &_center, &_right, &_image {
+      &--center, &--right, &--image {
         width: 50%;
         padding-right: 0.5rem;
       }
@@ -181,7 +180,7 @@
     }
 
     &__block {
-      &_left, &_center, &_right, &_image {
+      &--left, &--center, &--right, &--image {
         width: 100%;
         margin-bottom: 1.25rem;
         padding-right: 0;

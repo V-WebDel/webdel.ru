@@ -32,19 +32,6 @@ if (body.classList.contains('home')) {
     stagger: 0.4,
     ease: "power1",
   });
-
-  gsap.from(".examples__item", {
-    scrollTrigger: {
-      trigger: ".examples",
-      toggleActions: "play none none none",
-      start: "top 50%",
-    }, 
-    duration: 1,
-    y: 250,
-    opacity: 0,
-    stagger: 0.2,
-    ease: "power1",
-  });
 }
 
 if (body.classList.contains('page-portfolio')) {

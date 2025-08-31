@@ -2,56 +2,142 @@
   text-align: center;
   
   &__list {
+    position: relative;
     display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 0.25rem;
+    justify-content: flex-start;
+    align-items: stretch;
+    gap: 0.5rem;
     @include lst;
-    margin-top: 3rem;
+    margin-top: 1.5rem;
+    padding-bottom: 2rem;
   }
 
   &__item {
-    width: 33%;
-    height: auto;
-    overflow: hidden;
+    height: 100%;
+  }
+
+  &__pagination {
+    position: absolute;
+    bottom: -3rem;
+    left: 50%;
+    width: 100%;
+    height: 2rem;
+    transform: translateX(-50%);
+
+    .swiper {
+      &-button-prev {
+        left: 15%;
+      }
+
+      &-button-next {
+        right: 15%;
+      }
+    }
   }
 
   @include laptop {
-
     &__list {
       margin-top: 2.5rem;
-    }
-
-    &__item {
-      width: calc(50% - 0.25rem);
     }
   }
 
   @include phones {
     &__list {
+      flex-direction: column;
       margin-top: 2rem;
-    }
-
-    &__item {
-      width: 19rem;
-      margin: 0 auto;
+      gap: 4rem;
     }
   }
 }
 
+.swiper-examples {
+  width: 75%;
+  margin-top: 0;
+
+  @include laptop {
+    width: 66%;
+  }
+
+  @include tablets {
+    width: 50%;
+  }
+
+  @include phones {
+    width: 100%;
+  }
+}
+
 .example {
+  position: relative;
+
+  &--info {
+    width: 25%;
+    height: auto;
+    margin-right: 0.5rem;
+    padding: 2rem 1.5rem;
+    background-color: var(--color-white);
+    border-radius: var(--radius);
+  }
+
+  &__info {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  &__title {
+    margin-bottom: 1rem;
+    font: var(--font-heading-3);
+  }
+
+  &__text {
+    font: var(--font-accent-medium);
+    text-align: left;
+    
+    ul {
+      @include lst;
+      margin-bottom: 1.25rem;
+
+      li {
+        position: relative;
+        padding-left: 0.75rem;
+
+        &:not(:last-child) {
+          margin-bottom: 0.75rem;
+        }
+
+        &::before {
+          content: '';
+          position: absolute;
+          top: 0.5rem;
+          left: 0;
+          width: 6px;
+          height: 6px;
+          background-color: var(--color-default);
+          border-radius: var(--radius-full);
+        }
+      }
+    }
+  }
+
+  &__portfolio {
+    margin-top: auto;
+    padding: 0.75rem 1rem;
+    white-space: nowrap;
+  }
 
   &__link, &__btn {
     position: relative;
     display: block;
     overflow: hidden;
-    height: 100%;
     width: 100%;
+    height: 100%;
     padding: 0;
     font: var(--font-big-bold);
     text-decoration: none;
     background: none;
     border: none;
+    border-radius: var(--radius);
     transition: none;
     cursor: pointer;
 
@@ -75,7 +161,7 @@
   &__image {
     position: relative;
     display: block;
-    padding-top: 150%;
+    height: 100%;
     background-color: var(--color-white);
     transition: transform 0.4s ease;
 
@@ -93,11 +179,8 @@
     }
 
     img {
-      position: absolute;
-      top: 0;
-      left: 0;
-      min-height: 100%;
-      object-position: 50% 50%;
+      width: 100%;
+      object-position: center;
       object-fit: cover;
     }
   }
@@ -119,41 +202,39 @@
     transition: opacity $slowdown;
   }
 
-  @include laptop {
-    margin-bottom: 1rem;
+  @include desktop {
+    &--info {
+      width: 34%;
+      padding: 1rem;
+    }
+  }
 
-    &:hover {
-      .example {
-        &__image {
-          transform: scale(1);
-
-          &::before {
-            background-color: rgba(255, 255, 255, 0.9)
-          }
-        }
-        &__name {
-          opacity: 1
-        }
-      }
+  @include tablets {
+    &--info {
+      width: 50%;
     }
 
     &__image {
+      transform: scale(1.2);
+
       &::before {
         height: 100%;
-        background-color: rgba(255, 255, 255, 0)
+        background: rgba(255, 255, 255, 0.6)
       }
     }
 
     &__name {
-      position: static;
-      padding: 0.75rem 1rem;
-      color: var(--color-white);
-      opacity: 1;
-      transform: translate(0, 0);
+      opacity: 1
     }
   }
 
   @include phones {
-    margin-bottom: 1.5rem;
+    &--info {
+      width: 100%;
+    }
+
+    &__name {
+      width: 80%;
+    }
   }
 }

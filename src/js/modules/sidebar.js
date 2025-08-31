@@ -2,13 +2,13 @@
 
 /* Липкий сайдбар */
 const wrapSidebars = document.querySelectorAll('.article__sidebar');
-const toc = document.querySelector('.toc');
+const stickySidebar = document.querySelector('.sticky-sidebar');
 
-if (wrapSidebars.length && toc) {
+if (wrapSidebars.length && stickySidebar) {
   wrapSidebars.forEach(wrapSidebar => {
-    new hcSticky(toc, {
+    new hcSticky(stickySidebar, {
       stickTo: wrapSidebar,
-      top: 40,
+      top: 56,
       bottomEnd: true,
       followScroll: false,
       responsive: {

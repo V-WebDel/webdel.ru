@@ -1,34 +1,53 @@
 section.section.section--accent.examples
   .container
-    h2.title-text.title-text--reverse Несколько моих работ
-    ul.examples__list
-      li.examples__item.example
-        button.example__btn.example-btn
-          .example__image
-            +image('portfolio/', '40', 'Изображение сайта', '', 'jpg')
-          .example__name Многостраничный сайт «Мой&nbsp;сервис»
-      li.examples__item.example
-        button.example__btn.example-btn
-          .example__image
-            +image('portfolio/', '41', 'Изображение сайта', '', 'jpg')
-          .example__name Многостраничный сайт «Мой сервис»
-      li.examples__item.example
-        button.example__btn.example-btn
-          .example__image
-            +image('portfolio/', '3', 'Изображение сайта', '', 'jpg')
-          .example__name Многостраничный сайт «Мой сервис»
-      li.examples__item.example
-        a(href="/").example__link
-          .example__image
-            +image('portfolio/', '4', 'Изображение сайта', '', 'jpg')
-          .example__name Многостраничный сайт «Мой сервис»
-      li.examples__item.example
-        a(href="/").example__link
-          .example__image
-            +image('portfolio/', '5', 'Изображение сайта', '', 'jpg')
-          .example__name Многостраничный сайт «Мой сервис»
-      li.examples__item.example
-        a(href="/").example__link
-          .example__image
-            +image('portfolio/', '6', 'Изображение сайта', '', 'jpg')
-          .example__name Многостраничный сайт «Мой сервис»
+    h2.title-text.title-text--reverse Примеры готовых сайтов
+    .examples__list
+      .examples__item.example.example--info
+        .example__info
+          //- h2.example__title Примеры сайтов
+          .example__text 
+            p Здесь представлены несколько моих работ за последнии 3 года:
+            ul 
+              li Лендинги
+              li Многостраничные сайты
+              li Корпоративные решения
+
+          a(href="/").btn.btn--default.example__portfolio Смотреть всё
+        .examples__pagination
+          .swiper-button-prev.examples__prev
+            +svg('arrow')
+          .swiper-button-next.examples__next
+            +svg('arrow')
+            
+      .swiper-container.swiper-examples
+        .swiper-wrapper
+          .swiper-slide
+            .examples__item.example
+              a(href="/").example__link
+                .example__image
+                  +image('portfolio/', '41', 'Изображение сайта', '', 'jpg')
+                .example__name Многостраничный сайт «Мой сервис»
+          .swiper-slide
+            .examples__item.example
+              a(href="/").example__link
+                .example__image
+                  +image('portfolio/', '3', 'Изображение сайта', '', 'jpg')
+                .example__name Многостраничный сайт «Мой сервис»
+          .swiper-slide
+            .examples__item.example
+              a(href="/").example__link
+                .example__image
+                  +image('portfolio/', '4', 'Изображение сайта', '', 'jpg')
+                .example__name Многостраничный сайт «Мой сервис»
+          .swiper-slide
+            .examples__item.example
+              a(href="/").example__link
+                .example__image
+                  +image('portfolio/', '5', 'Изображение сайта', '', 'jpg')
+                .example__name Многостраничный сайт «Мой сервис»
+          .swiper-slide
+            .examples__item.example
+              a(href="/").example__link
+                .example__image
+                  +image('portfolio/', '6', 'Изображение сайта', '', 'jpg')
+                .example__name Многостраничный сайт «Мой сервис»

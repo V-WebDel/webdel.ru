@@ -111,11 +111,10 @@
                   <br>
                 </span>
               </p>
-              <p class="top__profession">Wordpress-разработчик</p>
-              <p class="top__text">
-                <span class="text-nowrap">Создаю многостраничные сайты</span>
-                <span class="text-nowrap">и посадочные страницы</span>
+              <p class="top__profession">
+                <span class="typeline" aria-live="polite" data-from="Wordpress" data-to="Frontend">Wordpress</span>-разработчик
               </p>
+              <p class="top__text">Создаю сайты от лендингов до крупных корпоративных решений — под ключ и до результата</p>
             </div>
           </div>
         </section>
@@ -150,13 +149,36 @@
           <ul class="advantages__list">
             <li class="advantages__item">
               <div class="advantages__icon">
+                <svg aria-hidden="true">
+                  <use xlink:href="./img/sprite.svg#creativity"></use>
+                </svg>
+              </div>
+              <div class="advantages__content">
+                <h3 class="advantages__title">Опыт более 6 лет</h3>
+                <p class="advantages__text">Создание сайтов моя основная деятельность, создано более <span class="text-nowrap">170 сайтов</span>
+                </p>
+              </div>
+            </li>
+            <li class="advantages__item">
+              <div class="advantages__icon">
                 <img src="/img/advantages/stopwatch.svg" alt="Изображение преимущества">
               </div>
               <div class="advantages__content">
                 <h3 class="advantages__title">Оптимальные сроки</h3>
                 <p class="advantages__text">Не задерживаю сдачи проектов.
-                  <br> Выполняю работы в оговоренные сроки, без потери качества.
+                  <br> Выполняю работы в оговоренные сроки, без потери качества
                 </p>
+              </div>
+            </li>
+            <li class="advantages__item">
+              <div class="advantages__icon">
+                <svg aria-hidden="true">
+                  <use xlink:href="./img/sprite.svg#support"></use>
+                </svg>
+              </div>
+              <div class="advantages__content">
+                <h3 class="advantages__title">Поддержка сайтов</h3>
+                <p class="advantages__text">Оперативно устраняю проблемы и всегда на связи в Telegram и WhatsApp</p>
               </div>
             </li>
             <li class="advantages__item">
@@ -182,85 +204,93 @@
                 <p class="advantages__text">Делаю качественную верстку сайта для отображения на различных экранах</p>
               </div>
             </li>
-            <li class="advantages__item">
-              <div class="advantages__icon">
-                <svg aria-hidden="true">
-                  <use xlink:href="./img/sprite.svg#support"></use>
-                </svg>
-              </div>
-              <div class="advantages__content">
-                <h3 class="advantages__title">Поддержка сайтов</h3>
-                <p class="advantages__text">Оперативно устраняю проблемы. Всегда на связи в Telegram и WhatsApp</p>
-              </div>
-            </li>
-            <li class="advantages__item">
-              <div class="advantages__icon">
-                <svg aria-hidden="true">
-                  <use xlink:href="./img/sprite.svg#creativity"></use>
-                </svg>
-              </div>
-              <div class="advantages__content">
-                <h3 class="advantages__title">Опыт более 4 лет</h3>
-                <p class="advantages__text">Создание сайтов моя основная деятельность, создано более <span class="text-nowrap">150 сайтов</span>
-                </p>
-              </div>
-            </li>
           </ul>
         </div>
       </section>
       <section class="section section--accent examples">
         <div class="container">
-          <h2 class="title-text title-text--reverse">Несколько моих работ</h2>
-          <ul class="examples__list">
-            <li class="examples__item example">
-              <button class="example__btn example-btn">
-                <div class="example__image">
-                  <img src="./img/portfolio/40.Изображение сайта" srcset="./img/webp/portfolio/40.webp" alt="" title="jpg" loading="lazy" />
+          <h2 class="title-text title-text--reverse">Примеры готовых сайтов</h2>
+          <div class="examples__list">
+            <div class="examples__item example example--info">
+              <div class="example__info">
+                <div class="example__text">
+                  <p>Здесь представлены несколько моих работ за последнии 3 года:</p>
+                  <ul>
+                    <li>Лендинги</li>
+                    <li>Многостраничные сайты</li>
+                    <li>Корпоративные решения</li>
+                  </ul>
                 </div>
-                <div class="example__name">Многостраничный сайт «Мой&nbsp;сервис»</div>
-              </button>
-            </li>
-            <li class="examples__item example">
-              <button class="example__btn example-btn">
-                <div class="example__image">
-                  <img src="./img/portfolio/41.Изображение сайта" srcset="./img/webp/portfolio/41.webp" alt="" title="jpg" loading="lazy" />
+                <a class="btn btn--default example__portfolio" href="/">Смотреть всё</a>
+              </div>
+              <div class="examples__pagination">
+                <div class="swiper-button-prev examples__prev">
+                  <svg aria-hidden="true">
+                    <use xlink:href="./img/sprite.svg#arrow"></use>
+                  </svg>
                 </div>
-                <div class="example__name">Многостраничный сайт «Мой сервис»</div>
-              </button>
-            </li>
-            <li class="examples__item example">
-              <button class="example__btn example-btn">
-                <div class="example__image">
-                  <img src="./img/portfolio/3.Изображение сайта" srcset="./img/webp/portfolio/3.webp" alt="" title="jpg" loading="lazy" />
+                <div class="swiper-button-next examples__next">
+                  <svg aria-hidden="true">
+                    <use xlink:href="./img/sprite.svg#arrow"></use>
+                  </svg>
                 </div>
-                <div class="example__name">Многостраничный сайт «Мой сервис»</div>
-              </button>
-            </li>
-            <li class="examples__item example">
-              <a class="example__link" href="/">
-                <div class="example__image">
-                  <img src="./img/portfolio/4.Изображение сайта" srcset="./img/webp/portfolio/4.webp" alt="" title="jpg" loading="lazy" />
+              </div>
+            </div>
+            <div class="swiper-container swiper-examples">
+              <div class="swiper-wrapper">
+                <div class="swiper-slide">
+                  <div class="examples__item example">
+                    <a class="example__link" href="/">
+                      <div class="example__image">
+                        <img src="./img/portfolio/41.Изображение сайта" srcset="./img/webp/portfolio/41.webp" alt="" title="jpg" loading="lazy" />
+                      </div>
+                      <div class="example__name">Многостраничный сайт «Мой сервис»</div>
+                    </a>
+                  </div>
                 </div>
-                <div class="example__name">Многостраничный сайт «Мой сервис»</div>
-              </a>
-            </li>
-            <li class="examples__item example">
-              <a class="example__link" href="/">
-                <div class="example__image">
-                  <img src="./img/portfolio/5.Изображение сайта" srcset="./img/webp/portfolio/5.webp" alt="" title="jpg" loading="lazy" />
+                <div class="swiper-slide">
+                  <div class="examples__item example">
+                    <a class="example__link" href="/">
+                      <div class="example__image">
+                        <img src="./img/portfolio/3.Изображение сайта" srcset="./img/webp/portfolio/3.webp" alt="" title="jpg" loading="lazy" />
+                      </div>
+                      <div class="example__name">Многостраничный сайт «Мой сервис»</div>
+                    </a>
+                  </div>
                 </div>
-                <div class="example__name">Многостраничный сайт «Мой сервис»</div>
-              </a>
-            </li>
-            <li class="examples__item example">
-              <a class="example__link" href="/">
-                <div class="example__image">
-                  <img src="./img/portfolio/6.Изображение сайта" srcset="./img/webp/portfolio/6.webp" alt="" title="jpg" loading="lazy" />
+                <div class="swiper-slide">
+                  <div class="examples__item example">
+                    <a class="example__link" href="/">
+                      <div class="example__image">
+                        <img src="./img/portfolio/4.Изображение сайта" srcset="./img/webp/portfolio/4.webp" alt="" title="jpg" loading="lazy" />
+                      </div>
+                      <div class="example__name">Многостраничный сайт «Мой сервис»</div>
+                    </a>
+                  </div>
                 </div>
-                <div class="example__name">Многостраничный сайт «Мой сервис»</div>
-              </a>
-            </li>
-          </ul>
+                <div class="swiper-slide">
+                  <div class="examples__item example">
+                    <a class="example__link" href="/">
+                      <div class="example__image">
+                        <img src="./img/portfolio/5.Изображение сайта" srcset="./img/webp/portfolio/5.webp" alt="" title="jpg" loading="lazy" />
+                      </div>
+                      <div class="example__name">Многостраничный сайт «Мой сервис»</div>
+                    </a>
+                  </div>
+                </div>
+                <div class="swiper-slide">
+                  <div class="examples__item example">
+                    <a class="example__link" href="/">
+                      <div class="example__image">
+                        <img src="./img/portfolio/6.Изображение сайта" srcset="./img/webp/portfolio/6.webp" alt="" title="jpg" loading="lazy" />
+                      </div>
+                      <div class="example__name">Многостраничный сайт «Мой сервис»</div>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
       <section class="section infographic">
@@ -334,7 +364,7 @@
               <li class="social__item">
                 <a href="https://tele.click/@viktorkryzhnyi" aria-label="Ссылка на мой Телеграм">
                   <svg aria-hidden="true">
-                    <use xlink:href="./img/sprite.svg#telegramm"></use>
+                    <use xlink:href="./img/sprite.svg#telegram"></use>
                   </svg>
                 </a>
               </li>
