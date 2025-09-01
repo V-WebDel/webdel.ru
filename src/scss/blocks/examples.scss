@@ -91,7 +91,7 @@
   }
 
   &__text {
-    font: var(--font-accent-medium);
+    font: var(--font-accent-big);
     text-align: left;
     
     ul {
@@ -133,6 +133,7 @@
     width: 100%;
     height: 100%;
     padding: 0;
+    box-sizing: border-box;
     font: var(--font-big-bold);
     text-decoration: none;
     background: none;
