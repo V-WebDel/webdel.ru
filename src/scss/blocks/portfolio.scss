@@ -17,6 +17,7 @@
     display: block;
     width: calc(25% - 0.5rem);
     overflow: hidden;
+    border-radius: var(--radius-small);
     box-shadow: var(--box-shadow);
 
     &:hover {
