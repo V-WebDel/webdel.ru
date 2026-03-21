@@ -13,6 +13,7 @@ import './modules/toc.js';
 import './modules/swiper.js';
 import './modules/animationGSAP.js';
 import './modules/sidebar.js';
+import './modules/consentCookies.js';
 
 // элементы
 const btn = document.querySelector('.form-filters__btn-show');
